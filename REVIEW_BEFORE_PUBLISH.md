@@ -21,9 +21,26 @@ GET /v2/products -> total products = 6
 | SheetFab | `JufQeRDRLZjpwb2Y1o1vDA==` | https://kylian47.gumroad.com/l/bgysy | $29 | `3d/3d-assets/blender` | **false** |
 | SplitForge | `ABdHnDV6r0Vj4YqFibSvfQ==` | https://kylian47.gumroad.com/l/mgamhs | $12 | `3d/3d-assets/blender` | **false** |
 
-Both drafts have their full descriptions saved (1,164 and 1,326 characters).
-Neither has a file attached yet — that is step 2, and it will **not** be done without
-your explicit instruction.
+### Draft improvements (just completed, still unpublished)
+
+Both drafts now have **formatted, readable descriptions**, a **1280×720 cover**
+and a **600×600 thumbnail**, generated from each product's own screenshots:
+
+| Product | Description | Cover | Thumbnail | Files attached | Published |
+|---|---|---|---|---|---|
+| SheetFab | 2,180 chars | 1 (live CDN) | set (live CDN) | 0 | **false** |
+| SplitForge | 2,192 chars | 1 (live CDN) | set (live CDN) | 0 | **false** |
+
+All four images returned `HTTP 200 image/png` from Gumroad's CDN after upload.
+
+The descriptions are written with markdown headings, bold key points, numbered
+steps, bullet lists, "who it's for / what it is not" sections, and honest
+limitations. Source text is in `assets/listings/*.txt`; artwork source generator is
+`tools/make_listing_art.py`.
+
+**Neither draft has a downloadable zip attached yet**, and neither is published.
+File upload (step 2) and publishing will **not** be done without your explicit
+instruction.
 
 You can inspect the drafts by logging into Gumroad → Products → (look for the two
 unpublished entries). The `/l/bgysy` and `/l/mgamhs` URLs will not serve a live
