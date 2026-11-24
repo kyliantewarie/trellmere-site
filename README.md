@@ -20,10 +20,11 @@ Gumroad store: **https://kylian47.gumroad.com/**
 | PLC IEC 61131 Function Blocks | `/l/sdjow` | €50 | live buy button |
 | SheetFab | `/l/sheetfab` | $29 launch | live buy button |
 | SplitForge | `/l/splitforge` | $12 launch / $15 standard | live buy button |
+| DraftForge | `/l/draftforge` | $29 launch / $39 standard | live buy button |
 
-All six product URLs returned **HTTP 200** and `published=true` in the Gumroad API.
-The two Blender add-ons were published by the owner on 24 Nov 2026 after the
-review recorded in `REVIEW_BEFORE_PUBLISH.md` and `ADVERSARIAL_AUDIT.md`.
+All seven product URLs returned **HTTP 200** and `published=true` in the Gumroad API.
+The two Blender add-ons and DraftForge were published by the owner on 24 Nov 2026;
+DraftForge's release evidence is in `..\draftforge\VERIFICATION.md`.
 
 The four older listings still have **0 ratings** — the products exist but have no
 discovered audience. That is exactly what this site is for.
@@ -39,7 +40,7 @@ discovered audience. That is exactly what this site is for.
 |---|---|
 | `index.html` | Homepage: hero, featured products, lead-magnet signup, guide links |
 | `catalog.html` | Full product catalog (renders from `assets/products.js`) |
-| `products/*.html` | Six SEO product pages with JSON-LD where relevant |
+| `products/*.html` | Eight SEO product pages with JSON-LD where relevant (IIoT Pro is a filled draft, buy button disabled until the owner publishes) |
 | `guides/*.html` | Three SEO articles targeting buyer keywords (sheet metal, HA backups, IoT privacy) |
 | `lead-magnets/k-factor-cheat-sheet.html` | Free printable value exchange for email signups |
 | `lead-magnets/k-factor-cheat-sheet.pdf` | Ready-to-email PDF (verified, 1 page, 3.9 KB) |

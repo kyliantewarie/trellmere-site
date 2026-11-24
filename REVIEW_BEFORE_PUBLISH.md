@@ -1,10 +1,10 @@
-# Review before publishing — CLOSED (both published by owner)
+# Review before publishing — CLOSED (all listings published by owner)
 
-Status on 24 Nov 2026: **the owner published both listings.** The Toolform
-storefront now has live buy buttons for all six products:
-`/l/sheetfab` and `/l/splitforge` return HTTP 200 and the API reports
-`published=true`. Everything below is the historical record of how the drafts
-were prepared and reviewed.
+Status on 24 Nov 2026: **the owner published the listings.** The Toolform
+storefront now has live buy buttons for all seven products. `/l/sheetfab`,
+`/l/splitforge` and `/l/draftforge` return HTTP 200 and the API reports
+`published=true`. Everything below is the historical record of how the earlier
+drafts were prepared and reviewed.
 
 ---
 

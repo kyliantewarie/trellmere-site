@@ -3,9 +3,9 @@
  * Buy URLs and prices verified live against https://kylian47.gumroad.com/
  * on 24 November 2026.
  *
- * Six products are published with working Gumroad buy URLs. DraftForge is
- * built, packaged and release-checked, but its Gumroad draft has not been
- * published yet — its buy button deliberately shows "Coming soon".
+ * All seven products are published with working Gumroad buy URLs.
+ * DraftForge was published by the owner on 24 November 2026 and verified live
+ * (HTTP 200, published=true) at https://kylian47.gumroad.com/l/draftforge
  */
 window.TOOLFORM_PRODUCTS = [
   {
@@ -15,12 +15,12 @@ window.TOOLFORM_PRODUCTS = [
     category: "Standalone software",
     price: "$29",
     priceNote: "launch price · $39 standard · one-time",
-    badge: "Ready to publish",
+    badge: "New",
     featured: true,
     summary:
       "Turn a part spec into a layered DXF drawing, hole schedule, GD&T callouts and an inspection report in one command. Offline, scriptable and dependency-free.",
     url: "products/draftforge.html",
-    buyUrl: "",
+    buyUrl: "https://kylian47.gumroad.com/l/draftforge",
     thumb: "assets/listing-art/draftforge-thumbnail-600x600.png",
     tags: ["dxf", "manufacturing", "fabrication", "cad", "python"],
     accent: "amber"
@@ -122,6 +122,22 @@ window.TOOLFORM_PRODUCTS = [
     thumb: "https://public-files.gumroad.com/hlcamqqf3mure2ni0dbscvgqhfhf",
     tags: ["blender", "3d-printing", "mesh", "fabrication"],
     accent: "rose"
+  },
+  {
+    id: "iiot-pro",
+    name: "IIoT Pro",
+    tagline: "34 PLCnext protocol function blocks",
+    category: "PLCnext / Industrial",
+    price: "€89",
+    priceNote: "launch price · one-time",
+    badge: "Coming soon",
+    summary:
+      "MQTT, OPC UA, Modbus, JSON and REST logic for PLCnext Engineer 2026.6. Imported and rebuilt without errors; awaiting owner review before publication.",
+    url: "products/iiot-pro.html",
+    buyUrl: "",
+    thumb: "assets/listing-art/iiot-pro-cover-1280x720.png",
+    tags: ["plcnext", "industrial", "mqtt", "opcua", "modbus", "json", "rest"],
+    accent: "blue"
   }
 ];
 

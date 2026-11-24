@@ -147,7 +147,7 @@ def main() -> int:
             bad(f"product '{pid}' has no operatingSystem in structured data")
             continue
         host = match.group(1)
-        if "PLCnext" in host and pid != "plcnext-blocks":
+        if "PLCnext" in host and pid not in {"plcnext-blocks", "iiot-pro"}:
             bad(f"product '{pid}' wrongly claims PLCnext as its host: {host}")
         elif "Blender" in host and pid not in blender_ids:
             bad(f"product '{pid}' wrongly claims Blender as its host: {host}")
@@ -164,8 +164,8 @@ def main() -> int:
         else:
             ok(f"{rel} has a concrete domain")
 
-    # 5. published products need a real Gumroad URL; at most one may be an
-    # explicitly upcoming product with an empty buyUrl ("Coming soon").
+    # 5. every published product must have a real Gumroad URL and no empty
+    # "Coming soon" placeholders may remain.
     real_urls = re.findall(r'buyUrl:\s*"(https://[^"]+)"', products_js)
     for url in real_urls:
         if url.startswith("https://kylian47.gumroad.com/"):
@@ -173,13 +173,12 @@ def main() -> int:
         else:
             bad(f"non-Gumroad buyUrl: {url}")
     empty = len(re.findall(r'buyUrl:\s*""', products_js))
-    expected_live = len(ids) - 1  # one release-built product is pending upload
-    if len(real_urls) == expected_live and empty == 1:
-        ok(f"{len(real_urls)} published products have live Gumroad buy URLs; "
-           f"{empty} upcoming product shows 'Coming soon'")
+    upcoming = {"iiot-pro"}  # draft created, owner reviews before publishing
+    if len(real_urls) == len(ids) - len(upcoming) and empty == len(upcoming):
+        ok(f"{len(real_urls)} live buy URLs, {empty} intentionally disabled (owner review pending)")
     else:
-        bad(f"expected {expected_live} live Gumroad links and 1 upcoming, "
-            f"found {len(real_urls)} live and {empty} upcoming")
+        bad(f"expected {len(ids) - len(upcoming)} live Gumroad links and "
+            f"{len(upcoming)} upcoming, found {len(real_urls)} live and {empty} upcoming")
 
     # 6. every product must have a thumbnail/cover image, and local images resolve
     thumbs = re.findall(r'thumb:\s*"([^"]*)"', products_js)
@@ -199,7 +198,6 @@ def main() -> int:
     print(f"\nTOTAL: {PASS} passed, {FAIL} failed")
     print("\nSETUP REQUIRED BEFORE THE SITE CAN EARN (owner-only):")
     print("  1. (DONE) Live Gumroad links wired in from https://kylian47.gumroad.com/")
-    print("  1b. Publish the prepared DraftForge draft and set its buyUrl in products.js")
     print("  2. Set signupEndpoint in assets/products.js (email delivery)")
     print("  3. Replace {{SITE_URL}} with your real domain (canonical tags, sitemap, robots)")
     print("  4. Deploy the folder to GitHub Pages / Cloudflare Pages / Netlify")
