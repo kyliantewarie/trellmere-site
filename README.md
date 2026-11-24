@@ -1,4 +1,4 @@
-# Herdr storefront — passive-income funnel
+# Toolform storefront — passive-income funnel
 
 A dependency-free static marketing site that turns organic search traffic into
 product sales and email subscribers. It solves the **binding constraint** identified
@@ -14,8 +14,8 @@ Gumroad store: **https://kylian47.gumroad.com/**
 
 | Product | Gumroad | Live price | In this site |
 |---|---|---|---|
-| Smart Appliance Privacy Shield | `/l/vamzm` | Pay what you want (€0 default) | live buy button |
-| Backup Guardian | `/l/kgbmhi` | Pay what you want (€0 default) | live buy button |
+| Smart Appliance Privacy Shield | `/l/vamzm` | Pay what you want (€19 suggested) | live buy button |
+| Backup Guardian | `/l/kgbmhi` | Pay what you want (€9 suggested) | live buy button |
 | VoltWise Pro Kit | `/l/nsfwqe` | €24, pay what you want | live buy button |
 | PLC IEC 61131 Function Blocks | `/l/sdjow` | €50 | live buy button |
 | SheetFab | — | not published | "Coming soon" |
@@ -60,7 +60,7 @@ the products exist but have no discovered audience. That is exactly what this si
 3. **Push + enable Pages.**
    ```powershell
    cd passive-income-site
-   git remote add origin https://github.com/kyliantewarie/herdr-site.git
+   git remote add origin https://github.com/kyliantewarie/toolform-site.git
    git push -u origin main
    ```
    Then GitHub → repo Settings → Pages → Source: **GitHub Actions**.
@@ -83,7 +83,7 @@ Search engine → guide / product page → free cheat sheet → email list
 
 ## Adding a product
 
-Add one object to `window.HERDR_PRODUCTS` and one `products/<id>.html` page.
+Add one object to `window.TOOLFORM_PRODUCTS` and one `products/<id>.html` page.
 The catalog and homepage update automatically. Add the page to `sitemap.xml`.
 
 ## Verification

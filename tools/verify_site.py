@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the Herdr storefront is internally consistent and ready to deploy.
+"""Verify the Toolform storefront is internally consistent and ready to deploy.
 
 Checks:
   1. every internal href/src target resolves to a real file

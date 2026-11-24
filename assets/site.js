@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  const products = window.HERDR_PRODUCTS || [];
-  const config = window.HERDR_CONFIG || {};
+  const products = window.TOOLFORM_PRODUCTS || [];
+  const config = window.TOOLFORM_CONFIG || {};
 
   function esc(s) {
     return String(s == null ? "" : s)

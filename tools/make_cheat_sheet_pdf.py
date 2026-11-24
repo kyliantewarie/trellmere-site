@@ -115,7 +115,7 @@ def main() -> None:
 
     pdf.text(MARGIN, pdf.y, 20, True, "K-factor & bend allowance")
     pdf.space(26)
-    pdf.text(MARGIN, pdf.y, 10, False, "Free cheat sheet - Herdr Digital Products", 0.4)
+    pdf.text(MARGIN, pdf.y, 10, False, "Free cheat sheet - Toolform Digital Products", 0.4)
     pdf.space(8)
     pdf.rule(MARGIN, pdf.y, w)
     pdf.space(24)
@@ -182,7 +182,7 @@ def main() -> None:
              size=9)
 
     pdf.text(MARGIN, 36, 8, False,
-             "Herdr Digital Products - gumroad.com/kylian47 - not shop-specific calibration.",
+             "Toolform Digital Products - gumroad.com/kylian47 - not shop-specific calibration.",
              0.45)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

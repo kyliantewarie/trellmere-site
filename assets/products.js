@@ -6,7 +6,7 @@
  * SheetFab and SplitForge are NOT published yet — their buyUrl is intentionally
  * empty so the site renders a disabled, honestly-labelled button.
  */
-window.HERDR_PRODUCTS = [
+window.TOOLFORM_PRODUCTS = [
   {
     id: "sheetfab",
     name: "SheetFab",
@@ -30,7 +30,7 @@ window.HERDR_PRODUCTS = [
     tagline: "Verify your Home Assistant backups",
     category: "Home Assistant add-on",
     price: "Pay what you want",
-    priceNote: "free download · optional tip",
+    priceNote: "€9 suggested · optional",
     badge: "",
     featured: true,
     summary:
@@ -47,7 +47,7 @@ window.HERDR_PRODUCTS = [
     tagline: "Stop your smart devices phoning home",
     category: "HA / OpenWrt add-on",
     price: "Pay what you want",
-    priceNote: "free download · optional tip",
+    priceNote: "€19 suggested · optional",
     badge: "",
     summary:
       "Per-appliance network privacy with a signed 5,238-pattern ruleset. No TLS interception, no cloud. Runs on Home Assistant or OpenWrt.",
@@ -108,12 +108,12 @@ window.HERDR_PRODUCTS = [
 ];
 
 /* Payment / signup endpoints. Leave blank until configured — see README.md. */
-window.HERDR_CONFIG = {
+window.TOOLFORM_CONFIG = {
   /* e.g. https://buttondown.email/api/emails/embed-subscribe/yourname
      or https://formspree.io/f/yourformid */
   signupEndpoint: "",
   /* Verified live Gumroad storefront */
   storeUrl: "https://kylian47.gumroad.com/",
   siteUrl: "{{SITE_URL}}",
-  siteName: "Herdr Digital Products"
+  siteName: "Toolform Digital Products"
 };
