@@ -46,6 +46,7 @@ discovered audience. That is exactly what this site is for.
 | `assets/products.js` | **Single source of truth** for product data + config |
 | `assets/site.js` | Renders cards/buy buttons, handles signup form |
 | `assets/style.css` | Responsive dark theme |
+| `research/PLCnext_OPPORTUNITIES.md` | Ranked PLCnext product opportunities with live market evidence |
 | `.github/workflows/deploy.yml` | Verify + deploy to GitHub Pages on push |
 | `tools/verify_site.py` | Integrity checks |
 | `sitemap.xml`, `robots.txt` | Search indexing |

@@ -146,36 +146,42 @@ def main() -> int:
         else:
             ok(f"{rel} has a concrete domain")
 
-    # 5. every product must have a real Gumroad URL; no placeholders left
+    # 5. published products need a real Gumroad URL; at most one may be an
+    # explicitly upcoming product with an empty buyUrl ("Coming soon").
     real_urls = re.findall(r'buyUrl:\s*"(https://[^"]+)"', products_js)
     for url in real_urls:
         if url.startswith("https://kylian47.gumroad.com/"):
             ok(f"live Gumroad link: {url}")
         else:
             bad(f"non-Gumroad buyUrl: {url}")
-    if len(real_urls) == 6:
-        ok("all 6 products have live Gumroad buy URLs")
-    else:
-        bad(f"expected 6 live Gumroad links, found {len(real_urls)}")
     empty = len(re.findall(r'buyUrl:\s*""', products_js))
-    if empty == 0:
-        ok("no empty/placeholder buy buttons remain")
+    expected_live = len(ids) - 1  # one release-built product is pending upload
+    if len(real_urls) == expected_live and empty == 1:
+        ok(f"{len(real_urls)} published products have live Gumroad buy URLs; "
+           f"{empty} upcoming product shows 'Coming soon'")
     else:
-        bad(f"{empty} empty buyUrl value(s) remain")
+        bad(f"expected {expected_live} live Gumroad links and 1 upcoming, "
+            f"found {len(real_urls)} live and {empty} upcoming")
 
-    # 6. every product must have a thumbnail/cover image
+    # 6. every product must have a thumbnail/cover image, and local images resolve
     thumbs = re.findall(r'thumb:\s*"([^"]*)"', products_js)
-    if len(thumbs) != 6:
-        bad(f"expected 6 thumb values, found {len(thumbs)}")
+    if len(thumbs) != len(ids):
+        bad(f"expected {len(ids)} thumb values, found {len(thumbs)}")
     missing = [t for t in thumbs if not t]
     if missing:
         bad(f"{len(missing)} product(s) have no image")
     else:
-        ok("all 6 products have an image")
+        ok(f"all {len(thumbs)} products have an image")
+    for thumb in thumbs:
+        if thumb.startswith("http"):
+            continue
+        target = (ROOT / thumb).resolve()
+        (ok if target.is_file() else bad)(f"local product image exists: {thumb}")
 
     print(f"\nTOTAL: {PASS} passed, {FAIL} failed")
     print("\nSETUP REQUIRED BEFORE THE SITE CAN EARN (owner-only):")
     print("  1. (DONE) Live Gumroad links wired in from https://kylian47.gumroad.com/")
+    print("  1b. Publish the prepared DraftForge draft and set its buyUrl in products.js")
     print("  2. Set signupEndpoint in assets/products.js (email delivery)")
     print("  3. Replace {{SITE_URL}} with your real domain (canonical tags, sitemap, robots)")
     print("  4. Deploy the folder to GitHub Pages / Cloudflare Pages / Netlify")

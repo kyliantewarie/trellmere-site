@@ -3,9 +3,28 @@
  * Buy URLs and prices verified live against https://kylian47.gumroad.com/
  * on 24 November 2026.
  *
- * All six products are published and have working Gumroad buy URLs.
+ * Six products are published with working Gumroad buy URLs. DraftForge is
+ * built, packaged and release-checked, but its Gumroad draft has not been
+ * published yet — its buy button deliberately shows "Coming soon".
  */
 window.TOOLFORM_PRODUCTS = [
+  {
+    id: "draftforge",
+    name: "DraftForge",
+    tagline: "Manufacturing drawings, generated",
+    category: "Standalone software",
+    price: "$29",
+    priceNote: "launch price · $39 standard · one-time",
+    badge: "Ready to publish",
+    featured: true,
+    summary:
+      "Turn a part spec into a layered DXF drawing, hole schedule, GD&T callouts and an inspection report in one command. Offline, scriptable and dependency-free.",
+    url: "products/draftforge.html",
+    buyUrl: "",
+    thumb: "assets/listing-art/draftforge-thumbnail-600x600.png",
+    tags: ["dxf", "manufacturing", "fabrication", "cad", "python"],
+    accent: "amber"
+  },
   {
     id: "sheetfab",
     name: "SheetFab",
