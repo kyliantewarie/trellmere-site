@@ -1,0 +1,97 @@
+# Herdr storefront — passive-income funnel
+
+A dependency-free static marketing site that turns organic search traffic into
+product sales and email subscribers. It solves the **binding constraint** identified
+in `../gumroad/gumroad-research/CODE_SELLABILITY_ANALYSIS.md`: the products are
+finished and tested, but there is no owned distribution channel.
+
+No frameworks, no build step, no runtime, no dependencies. Hosts anywhere that
+serves static files for free.
+
+## Live status (verified 24 Nov 2026)
+
+Gumroad store: **https://kylian47.gumroad.com/**
+
+| Product | Gumroad | Live price | In this site |
+|---|---|---|---|
+| Smart Appliance Privacy Shield | `/l/vamzm` | Pay what you want (€0 default) | live buy button |
+| Backup Guardian | `/l/kgbmhi` | Pay what you want (€0 default) | live buy button |
+| VoltWise Pro Kit | `/l/nsfwqe` | €24, pay what you want | live buy button |
+| PLC IEC 61131 Function Blocks | `/l/sdjow` | €50 | live buy button |
+| SheetFab | — | not published | "Coming soon" |
+| SplitForge | — | not published | "Coming soon" |
+
+All four live product URLs returned **HTTP 200**. All four have **0 ratings** —
+the products exist but have no discovered audience. That is exactly what this site is for.
+
+> **Revenue leak worth fixing in Gumroad:** three listings are *pay what you want*
+> with a €0 minimum. Unless buyers tip, those products earn €0. Set a minimum price
+> (or turn off PWYW) for at least Backup Guardian and Smart Appliance Shield.
+> This is a Gumroad dashboard setting I cannot change without your login.
+
+## What is here
+
+| Path | Purpose |
+|---|---|
+| `index.html` | Homepage: hero, featured products, lead-magnet signup, guide links |
+| `catalog.html` | Full product catalog (renders from `assets/products.js`) |
+| `products/*.html` | Six SEO product pages with JSON-LD where relevant |
+| `guides/sheet-metal-bend-allowance.html` | Long-form SEO article targeting buyer keywords |
+| `lead-magnets/k-factor-cheat-sheet.html` | Free printable value exchange for email signups |
+| `assets/products.js` | **Single source of truth** for product data + config |
+| `assets/site.js` | Renders cards/buy buttons, handles signup form |
+| `assets/style.css` | Responsive dark theme |
+| `.github/workflows/deploy.yml` | Verify + deploy to GitHub Pages on push |
+| `tools/verify_site.py` | Integrity checks |
+| `sitemap.xml`, `robots.txt` | Search indexing |
+
+## Before it can earn — 3 remaining setup steps (owner-only)
+
+1. **Email delivery.** Set `signupEndpoint` in `assets/products.js` to a free form
+   endpoint (Formspree form ID, Buttondown embed API URL, etc.) and connect it to
+   an autoresponder that sends the cheat sheet. Until then the form shows an honest
+   "not connected yet" message instead of silently losing signups.
+2. **Real domain.** Replace every `{{SITE_URL}}` token with your domain in
+   `index.html`, all `canonical` tags, `robots.txt`, `sitemap.xml` and
+   `assets/products.js`. A `gumroad.com` subdomain cannot host this site; use
+   GitHub Pages' free `*.github.io` URL first and add a custom domain later.
+3. **Push + enable Pages.**
+   ```powershell
+   cd passive-income-site
+   git remote add origin https://github.com/kyliantewarie/herdr-site.git
+   git push -u origin main
+   ```
+   Then GitHub → repo Settings → Pages → Source: **GitHub Actions**.
+   The included workflow verifies then deploys automatically on every push.
+   Submit `https://<your-domain>/sitemap.xml` to Google Search Console.
+
+## The passive-income loop this creates
+
+```
+Search engine → guide / product page → free cheat sheet → email list
+                                    ↘ Gumroad product page → sale
+```
+
+- **SEO articles** target the keywords buyers actually search ("bend allowance",
+  "K-factor", "sheet metal flat pattern Blender", "PLC function block library").
+- **The lead magnet** captures visitors who are not ready to buy, so one visit
+  can become a sale months later via email.
+- **Product pages** carry structured data and honest limitations, which converts
+  better than hype with this technical audience.
+
+## Adding a product
+
+Add one object to `window.HERDR_PRODUCTS` and one `products/<id>.html` page.
+The catalog and homepage update automatically. Add the page to `sitemap.xml`.
+
+## Verification
+
+```powershell
+cd passive-income-site
+python tools/verify_site.py
+python -m http.server 8000   # http://localhost:8000
+```
+
+Latest result: **34 passed, 0 failed** — all internal links resolve, all HTML
+tags balance, all 4 live Gumroad links are present and well-formed, unpublished
+products are honestly labelled.

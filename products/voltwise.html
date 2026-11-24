@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoltWise Pro Kit — safety-first home energy scheduling | Herdr</title>
+  <meta name="description" content="A dynamic-programming battery and EV scheduler with a post-optimisation safety audit, stress testing and a local web UI. Open source, signed releases.">
+  <link rel="canonical" href="{{SITE_URL}}/products/voltwise.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">H</span>Herdr <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="../index.html">Home</a><a href="../catalog.html">Products</a>
+        <a href="../guides/sheet-metal-bend-allowance.html">Guides</a>
+        <a href="../index.html#signup" class="btn btn-primary btn-sm nav-cta">Free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../catalog.html">Products</a> / VoltWise</div>
+      <div class="detail">
+        <div>
+          <span class="eyebrow">Open source · beta</span>
+          <h1>Energy scheduling that refuses to lie to you.</h1>
+          <p class="lede">VoltWise plans battery charging and EV sessions around dynamic tariffs, then audits its own plan for safety and stress-tests it against forecast uncertainty.</p>
+          <h2>What it does</h2>
+          <ul class="prose-list">
+            <li>Dynamic-programming scheduler with a hard compute budget and ramp limits.</li>
+            <li>Solar curtailment handling and tariff-aware optimisation.</li>
+            <li>Post-optimisation safety audit — <code>audit_plan()</code> and <code>stress_test()</code>.</li>
+            <li>A "never claim negative savings" rule so the UI can't overstate results.</li>
+            <li>Local web UI, hardware-free simulator and signed releases.</li>
+          </ul>
+          <div class="callout"><strong>Beta, honestly.</strong> VoltWise is functionally simulated, not hardware-commissioned. Keep that framing until real users report inverter results.</div>
+          <p class="muted small">Apache-2.0. Free alternatives (EMHASS, PredBat) are mature and capable — VoltWise's wedge is the safety audit and stress testing. The Pro Kit bundles documentation, screenshots and a signed licence key.</p>
+        </div>
+        <aside class="detail-buy">
+          <div class="big-price">€24</div>
+          <div class="price-sub">pay what you want · core is also open source</div>
+          <div data-buy-for="voltwise"></div>
+          <ul>
+            <li>182 passing tests</li>
+            <li>Signed release assets</li>
+            <li>Local web UI + simulator</li>
+            <li>Full audit history published</li>
+            <li>Apache-2.0</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-year>2026</span> Herdr.</span><span class="footer-links"><a href="../catalog.html">Products</a><a href="../index.html#signup">Free cheat sheet</a></span></div></footer>
+  <script src="../assets/products.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

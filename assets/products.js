@@ -1,0 +1,119 @@
+/*
+ * Single source of truth for product data used by the storefront.
+ * Buy URLs and prices verified live against https://kylian47.gumroad.com/
+ * on 24 November 2026.
+ *
+ * SheetFab and SplitForge are NOT published yet — their buyUrl is intentionally
+ * empty so the site renders a disabled, honestly-labelled button.
+ */
+window.HERDR_PRODUCTS = [
+  {
+    id: "sheetfab",
+    name: "SheetFab",
+    tagline: "Sheet-metal flat patterns in Blender",
+    category: "Blender add-on",
+    price: "$29",
+    priceNote: "planned · not published yet",
+    badge: "Coming soon",
+    featured: true,
+    summary:
+      "Fold a metal part, unfold it correctly, and export a laser-ready DXF — without leaving Blender. Real K-factor bend allowance, bend lines and layered DXF exports.",
+    url: "products/sheetfab.html",
+    buyUrl: "",
+    thumb: "",
+    tags: ["blender", "sheet-metal", "dxf", "laser-cut", "fabrication"],
+    accent: "amber"
+  },
+  {
+    id: "backup-guardian",
+    name: "Backup Guardian",
+    tagline: "Verify your Home Assistant backups",
+    category: "Home Assistant add-on",
+    price: "Pay what you want",
+    priceNote: "free download · optional tip",
+    badge: "",
+    featured: true,
+    summary:
+      "Fail-closed backup verification for Home Assistant: age, size, coverage, encrypted archives and restore drills, plus a branded readiness report.",
+    url: "products/backup-guardian.html",
+    buyUrl: "https://kylian47.gumroad.com/l/kgbmhi",
+    thumb: "https://public-files.gumroad.com/jul5y4sbkk7as1d0gz34c2ii7kv3",
+    tags: ["home-assistant", "backup", "monitoring"],
+    accent: "teal"
+  },
+  {
+    id: "smart-appliance-shield",
+    name: "Smart Appliance Shield",
+    tagline: "Stop your smart devices phoning home",
+    category: "HA / OpenWrt add-on",
+    price: "Pay what you want",
+    priceNote: "free download · optional tip",
+    badge: "",
+    summary:
+      "Per-appliance network privacy with a signed 5,238-pattern ruleset. No TLS interception, no cloud. Runs on Home Assistant or OpenWrt.",
+    url: "products/smart-appliance-shield.html",
+    buyUrl: "https://kylian47.gumroad.com/l/vamzm",
+    thumb: "https://public-files.gumroad.com/4qtadl7kbplq39hzbwnxd9z7ho03",
+    tags: ["privacy", "home-assistant", "openwrt", "dns"],
+    accent: "violet"
+  },
+  {
+    id: "voltwise",
+    name: "VoltWise Pro Kit",
+    tagline: "Safety-first home energy scheduling",
+    category: "Home Assistant / beta",
+    price: "€24",
+    priceNote: "pay what you want",
+    badge: "Beta",
+    summary:
+      "Dynamic-programming battery/EV scheduler with a post-optimisation safety audit, stress testing and a local web UI. Open source, signed releases.",
+    url: "products/voltwise.html",
+    buyUrl: "https://kylian47.gumroad.com/l/nsfwqe",
+    thumb: "https://public-files.gumroad.com/5168lnj1xi9ti5at6jiun2l55k96",
+    tags: ["energy", "home-assistant", "scheduler", "open-source"],
+    accent: "green"
+  },
+  {
+    id: "plcnext-blocks",
+    name: "IEC 61131 Control Blocks",
+    tagline: "Production-ready PLCnext function blocks",
+    category: "Industrial / PLCnext",
+    price: "€50",
+    priceNote: "8-block bundle · one-time",
+    badge: "",
+    summary:
+      "Eight tested Structured Text function blocks for PLCnext Engineer 2026.6 — anti-windup PID, alarm, motor control, ramp limiter, totalizer and more.",
+    url: "products/plcnext-blocks.html",
+    buyUrl: "https://kylian47.gumroad.com/l/sdjow",
+    thumb: "https://public-files.gumroad.com/n0fe6v09pzq8pf8tspu6o9lzykcy",
+    tags: ["plc", "industrial", "iec61131", "automation"],
+    accent: "blue"
+  },
+  {
+    id: "splitforge",
+    name: "SplitForge",
+    tagline: "Split large models for 3D printing",
+    category: "Blender add-on",
+    price: "$12",
+    priceNote: "planned · not published yet",
+    badge: "Coming soon",
+    summary:
+      "Shape-aware splitting into build-volume-sized parts with oriented cut planes, caps, connectors and an assembly-fit check before export.",
+    url: "products/splitforge.html",
+    buyUrl: "",
+    thumb: "",
+    tags: ["blender", "3d-printing", "mesh", "fabrication"],
+    accent: "rose"
+  }
+];
+
+/* Payment / signup endpoints. Leave blank until configured — see README.md. */
+window.HERDR_CONFIG = {
+  /* e.g. https://buttondown.email/api/emails/embed-subscribe/yourname
+     or https://formspree.io/f/yourformid */
+  signupEndpoint: "",
+  /* Verified live Gumroad storefront */
+  storeUrl: "https://kylian47.gumroad.com/",
+  siteUrl: "{{SITE_URL}}",
+  siteName: "Herdr Digital Products"
+};

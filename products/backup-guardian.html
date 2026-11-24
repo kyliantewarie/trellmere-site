@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup Guardian — verify your Home Assistant backups | Herdr</title>
+  <meta name="description" content="Fail-closed backup verification for Home Assistant: age, size, coverage, encrypted archives and restore drills, plus a branded readiness report.">
+  <link rel="canonical" href="{{SITE_URL}}/products/backup-guardian.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">H</span>Herdr <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="../index.html">Home</a><a href="../catalog.html">Products</a>
+        <a href="../guides/sheet-metal-bend-allowance.html">Guides</a>
+        <a href="../index.html#signup" class="btn btn-primary btn-sm nav-cta">Free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../catalog.html">Products</a> / Backup Guardian</div>
+      <div class="detail">
+        <div>
+          <span class="eyebrow">Home Assistant add-on</span>
+          <h1>A backup you haven't verified is just a hope.</h1>
+          <p class="lede">Backup Guardian checks the age, size, coverage and integrity of your Home Assistant backups — including encrypted archives — and runs a restore drill. No restore to the live system, ever.</p>
+          <h2>What it checks</h2>
+          <ul class="prose-list">
+            <li><strong>Age</strong> — how old the newest good backup is.</li>
+            <li><strong>Size</strong> — median-baseline drop detection to catch partial backups.</li>
+            <li><strong>Coverage</strong> — are add-ons and config folders actually included?</li>
+            <li><strong>Locations</strong> — every configured backup destination.</li>
+            <li><strong>Members</strong> — archive contents verified against metadata.</li>
+            <li><strong>Restore drill</strong> — extraction to a throwaway directory with path-traversal protection.</li>
+            <li><strong>Encrypted backups</strong> — deliberately refuses to trust the metadata <code>protected</code> flag.</li>
+          </ul>
+          <h2>Readiness report</h2>
+          <p>Turn any verification result into a branded PDF handover document — useful if you maintain Home Assistant for clients or just want a record you can print.</p>
+          <div class="callout"><strong>Fail-closed by design.</strong> 508/508 checks pass. The engine never writes to the live system and never claims a backup is good unless the evidence supports it.</div>
+          <p class="muted small">MIT licensed. Free alternatives exist (BackupCheckup, ha-backup-tool) — you're paying for packaging, the report and support, not exclusive access to the checks.</p>
+        </div>
+        <aside class="detail-buy">
+          <div class="big-price">Pay what you want</div>
+          <div class="price-sub">free download · optional tip · add-on + report</div>
+          <div data-buy-for="backup-guardian"></div>
+          <ul>
+            <li>Home Assistant add-on, one-click install</li>
+            <li>Standalone mode also included</li>
+            <li>Branded PDF readiness report</li>
+            <li>508 automated checks</li>
+            <li>Source included (MIT)</li>
+          </ul>
+          <p class="disclaimer">Reads backups only — never restores to or modifies your live system.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-year>2026</span> Herdr.</span><span class="footer-links"><a href="../catalog.html">Products</a><a href="../index.html#signup">Free cheat sheet</a></span></div></footer>
+  <script src="../assets/products.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

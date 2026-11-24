@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SplitForge — split large models for 3D printing | Herdr</title>
+  <meta name="description" content="Shape-aware splitting into build-volume-sized parts with oriented cut planes, caps, connectors and an assembly-fit check before export.">
+  <link rel="canonical" href="{{SITE_URL}}/products/splitforge.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">H</span>Herdr <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="../index.html">Home</a><a href="../catalog.html">Products</a>
+        <a href="../guides/sheet-metal-bend-allowance.html">Guides</a>
+        <a href="../index.html#signup" class="btn btn-primary btn-sm nav-cta">Free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../catalog.html">Products</a> / SplitForge</div>
+      <div class="detail">
+        <div>
+          <span class="eyebrow">Blender add-on</span>
+          <h1>Big model, small printer. Clean cuts.</h1>
+          <p class="lede">SplitForge breaks an oversized mesh into build-volume-sized parts along natural joints, caps every cut, adds connectors, and checks the assembly fits before you export.</p>
+          <h2>What it does</h2>
+          <ul class="prose-list">
+            <li>Shape-aware planning: oriented cut planes that cross the least geometry, with a vertex-density fallback.</li>
+            <li>Material-boundary and crease detection for natural joint planes.</li>
+            <li>Draw an editable seam loop; the cut follows the drawn 3D curve, not a fitted plane.</li>
+            <li>Watertight, capped parts with peg/socket connectors.</li>
+            <li>Verify Assembly Fit — checks connector alignment before export.</li>
+            <li>Deterministic planning: the same mesh and settings always produce the same cuts.</li>
+          </ul>
+          <div class="callout"><strong>Performance.</strong> A 20k-vertex mesh plans in ~0.06 s thanks to a deterministic 4,000-point subsample. Full verification suite included.</div>
+          <p class="muted small">GPL-3.0 Blender extension, source included. EU buyers: CRA notes and a disclosure policy ship with the product.</p>
+        </div>
+        <aside class="detail-buy">
+          <div class="big-price">$12</div>
+          <div class="price-sub">planned launch price · not published yet</div>
+          <div data-buy-for="splitforge"></div>
+          <ul>
+            <li>Blender extension, instant download</li>
+            <li>Editable curved seams</li>
+            <li>Assembly-fit verification</li>
+            <li>Source included (GPL-3.0+)</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-year>2026</span> Herdr.</span><span class="footer-links"><a href="../catalog.html">Products</a><a href="../index.html#signup">Free cheat sheet</a></span></div></footer>
+  <script src="../assets/products.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herdr — Practical software for makers, engineers and smart-home builders</title>
+  <meta name="description" content="Battle-tested Blender add-ons, Home Assistant tools and industrial control libraries that save hours of busywork. Built by an engineer, shipped with source and support.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Herdr — Practical software for makers and engineers">
+  <meta property="og:description" content="Blender add-ons, Home Assistant tools and PLC libraries that save hours of busywork.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Herdr","url":"{{SITE_URL}}/","description":"Practical software for makers, engineers and smart-home builders."}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">H</span>Herdr <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="index.html" data-nav="index.html">Home</a>
+        <a href="catalog.html" data-nav="catalog.html">Products</a>
+        <a href="guides/sheet-metal-bend-allowance.html">Guides</a>
+        <a href="#signup" class="btn btn-primary btn-sm nav-cta">Get the free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Built by an engineer, not a marketing team</span>
+          <h1>Tools that get the <span class="hl">boring part</span> right.</h1>
+          <p class="lead">Flat patterns with real bend math. Backups you can actually verify. A network that stops appliances phoning home. Small, focused products — each one solving one job properly.</p>
+          <div class="hero-actions">
+            <a href="catalog.html" class="btn btn-primary">Browse products →</a>
+            <a href="#signup" class="btn btn-ghost">Get the free K-factor sheet</a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item"><strong>4</strong><span>live products</span></div>
+            <div class="proof-item"><strong>1,250+</strong><span>automated checks</span></div>
+            <div class="proof-item"><strong>0</strong><span>cloud dependencies</span></div>
+          </div>
+        </div>
+        <div class="window" aria-label="Example SheetFab output">
+          <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">sheetfab — bend table</span></div>
+          <div class="window-body">
+<span class="c"># SheetFab · material: mild steel</span>
+<span class="k">thickness</span>   <span class="n">2.0</span> mm
+<span class="k">inside_r</span>    <span class="n">3.0</span> mm
+<span class="k">k_factor</span>    <span class="n">0.42</span>
+
+<span class="c"># bend allowance / deduction</span>
+BA   = θ(R + Kt)        = <span class="s">4.71 mm</span>
+OSSB = (R + t)·tan(θ/2) = <span class="s">3.41 mm</span>
+BD   = 2·OSSB − BA      = <span class="s">2.11 mm</span>
+
+<span class="c"># export</span>
+<span class="s">✓</span> CUT / BEND_UP / BEND_DOWN / HOLES / INFO
+<span class="s">✓</span> flat_pattern.dxf + bend_table.csv
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Start here</h2>
+          <p>The two products people most often need first.</p>
+        </div>
+        <div class="grid grid-2" data-product-grid="featured" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="features">
+          <div class="feature"><div class="ico">⌁</div><h3>Actually verified</h3><p>Every product ships with a public test suite. Backup Guardian alone runs 508 checks; SheetFab cross-checks its flat-length math two independent ways.</p></div>
+          <div class="feature"><div class="ico">◎</div><h3>Runs locally</h3><p>No cloud, no telemetry, no licence server. Your models, backups and network data never leave your machine.</p></div>
+          <div class="feature"><div class="ico">↗</div><h3>Source included</h3><p>Open licences where the code is open. You get the working tool, the source and a direct line to the person who wrote it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" id="signup">
+      <div class="container">
+        <div class="signup">
+          <div>
+            <span class="eyebrow">Free · no spam</span>
+            <h2>The K-factor &amp; bend allowance cheat sheet</h2>
+            <p>One printable page with the formulas, a K-factor starting table by material, and the test-coupon method shops use to dial in a real value.</p>
+            <ul>
+              <li>BA, OSSB and bend deduction formulas in one place</li>
+              <li>Starting K-factors for steel, aluminium and stainless</li>
+              <li>A 10-minute coupon test to stop guessing</li>
+              <li>Occasional notes when a new tool ships</li>
+            </ul>
+          </div>
+          <div class="signup-form">
+            <h3>Get it by email</h3>
+            <p class="hint">Join the list — the cheat sheet is delivered immediately.</p>
+            <form id="signup-form" novalidate>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" type="email" name="email" placeholder="you@your-email.com" autocomplete="email" required>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">Send me the cheat sheet</button>
+              <div id="signup-msg" class="form-msg" role="status" aria-live="polite"></div>
+            </form>
+            <p class="form-note">Prefer no email? <a href="lead-magnets/k-factor-cheat-sheet.html">Read the web version →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>From the lab</h2>
+          <p>Short, practical guides written from the same code the products use.</p>
+        </div>
+        <div class="grid grid-2">
+          <a class="card" href="guides/sheet-metal-bend-allowance.html">
+            <span class="card-cat">Guide · 8 min</span>
+            <h3>Flat patterns without the guesswork</h3>
+            <p class="summary">Bend allowance, bend deduction, K-factor and outside setback — what each number means and how to verify it against a real press brake.</p>
+            <span class="btn btn-ghost btn-sm">Read guide →</span>
+          </a>
+          <a class="card" href="products/backup-guardian.html">
+            <span class="card-cat">Guide · 6 min</span>
+            <h3>What "verified backup" should actually mean</h3>
+            <p class="summary">Age, size, coverage, encrypted-archive checks and a real restore drill — the five checks a Home Assistant backup needs before you trust it.</p>
+            <span class="btn btn-ghost btn-sm">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> Herdr. Built for people who like things done properly.</span>
+      <span class="footer-links"><a href="catalog.html">Products</a><a href="guides/sheet-metal-bend-allowance.html">Guides</a><a href="lead-magnets/k-factor-cheat-sheet.html">Free cheat sheet</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/products.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>
