@@ -38,8 +38,32 @@ steps, bullet lists, "who it's for / what it is not" sections, and honest
 limitations. Source text is in `assets/listings/*.txt`; artwork source generator is
 `tools/make_listing_art.py`.
 
-**Neither draft has a downloadable zip attached yet**, and neither is published.
-File upload (step 2) and publishing will **not** be done without your explicit
+### All fields filled (just completed, still unpublished)
+
+Both drafts are now complete apart from publishing:
+
+| Field | SheetFab | SplitForge |
+|---|---|---|
+| Price | $29 | $12 |
+| Category | `3d/3d-assets/blender` | `3d/3d-assets/blender` |
+| Custom permalink | `sheetfab` | `splitforge` |
+| Tags | 11 | 18 |
+| Description | HTML, 3,165 chars, 3 `<figure>` screenshots | HTML, 3,117 chars, 3 `<figure>` screenshots |
+| Covers | 4 (designed 1280×720 first, then 3 screenshots) | 4 (designed 1280×720 first, then 3 screenshots) |
+| Thumbnail | 600×600, set | 600×600, set |
+| Zip attached | `sheetfab-1.2.1.zip` (52,859 bytes, HTTP 200) | `splitforge-1.0.0.zip` (HTTP 200) |
+| Published | **false** | **false** |
+
+The descriptions use real HTML (`<h2>`, `<h3>`, `<ul>`, `<ol>`, `<strong>`,
+`<figure><img>`), matching the format of the already-live products. All six
+embedded screenshot URLs were verified with HTTP 200. An earlier attempt used
+`/files/complete` URLs on `static-2.gumroad.com`, which returned 404 when
+embedded — those were replaced with working `public-files.gumroad.com` URLs.
+
+Source templates: `assets/listings/*.html.tpl`.
+Fill script: `tools/gumroad_fill_drafts.py`; image fix: `tools/gumroad_fix_description_images.py`.
+
+**Neither draft is published.** Publishing will not be done without your explicit
 instruction.
 
 You can inspect the drafts by logging into Gumroad → Products → (look for the two
