@@ -24,8 +24,13 @@ Where a claim is an inference, it is marked as such.
 | 4 | **PLCnext Engineer toolkit** (desktop tool: project validator, library packager) | **€39–69** | Low-medium | Weak-medium | Forum questions about library protection/pcwlx and project files; no strong paid incumbent observed, but demand is unproven |
 | — | Single generic function blocks (timers, PID, alarms) | — | — | Negative | The store gives these away free (PLCnextBase, CAN_Basic, SunTime, etc.); no moat |
 
-**Recommendation:** ship option 1 immediately, then option 2. Do not spend time
-on generic blocks — they are free in the native store.
+**Status 24 Nov 2026:** options 1 and 2 are both **shipped and published** by the
+owner — EdgeStack at `/l/jvzcmc` and IIoT Pro at `/l/iiot-pro`. Both are wired
+into the Toolform storefront. The remaining candidates below are unbuilt.
+
+**Recommendation:** do not spend time on generic blocks — they are free in the
+native store. Next build candidates: option 3 (energy/charging) or, outside
+PLCnext, the parametric architecture kit for Blender from `BLENDER_PRODUCT_IDEAS.md`.
 
 ---
 
