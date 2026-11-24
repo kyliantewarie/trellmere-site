@@ -38,6 +38,7 @@ the products exist but have no discovered audience. That is exactly what this si
 | `products/*.html` | Six SEO product pages with JSON-LD where relevant |
 | `guides/sheet-metal-bend-allowance.html` | Long-form SEO article targeting buyer keywords |
 | `lead-magnets/k-factor-cheat-sheet.html` | Free printable value exchange for email signups |
+| `lead-magnets/k-factor-cheat-sheet.pdf` | Ready-to-email PDF (verified, 1 page, 3.9 KB) |
 | `assets/products.js` | **Single source of truth** for product data + config |
 | `assets/site.js` | Renders cards/buy buttons, handles signup form |
 | `assets/style.css` | Responsive dark theme |
@@ -49,8 +50,9 @@ the products exist but have no discovered audience. That is exactly what this si
 
 1. **Email delivery.** Set `signupEndpoint` in `assets/products.js` to a free form
    endpoint (Formspree form ID, Buttondown embed API URL, etc.) and connect it to
-   an autoresponder that sends the cheat sheet. Until then the form shows an honest
-   "not connected yet" message instead of silently losing signups.
+   an autoresponder that attaches `lead-magnets/k-factor-cheat-sheet.pdf`.
+   Until then the form shows an honest "not connected yet" message instead of
+   silently losing signups.
 2. **Real domain.** Replace every `{{SITE_URL}}` token with your domain in
    `index.html`, all `canonical` tags, `robots.txt`, `sitemap.xml` and
    `assets/products.js`. A `gumroad.com` subdomain cannot host this site; use
