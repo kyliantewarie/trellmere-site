@@ -57,11 +57,14 @@ discovered audience. That is exactly what this site is for.
 
 ## Before it can earn — 2 remaining setup steps (owner-only)
 
-1. **Email delivery — DONE.** The form POSTs to FormSubmit; submissions are
-   emailed to `kyliantewarie@gmail.com` and the visitor is redirected to
-   `lead-magnets/thanks.html`, which delivers the PDF instantly. One owner step
-   remains: click the one-time confirmation link in FormSubmit's activation email.
-   Optionally replace the visible address with the private alias FormSubmit issues.
+1. **Lead capture — working, with a caveat.** With no email/account available,
+   the form POSTs to a temporary Webhook.site inbox (endpoint in
+   `assets/products.js` and `tools/lead_capture_endpoint.txt`) and the response
+   redirects to `lead-magnets/thanks.html`, which delivers the PDF instantly.
+   **Limits:** the inbox expires after ~7 days of inactivity and its dashboard
+   URL is visible in the page source, so captured emails are not private. Replace
+   it with a real form backend (Formspree/Buttondown/FormSubmit with a mailbox)
+   as soon as one is available.
 2. **Domain — DONE.** All canonical tags, `robots.txt`, `sitemap.xml` and
    `assets/products.js` now use the free GitHub Pages URL
    `https://kyliantewarie.github.io/toolform-site`. To switch to a custom domain
