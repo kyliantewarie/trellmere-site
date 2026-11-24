@@ -19,7 +19,7 @@ window.TOOLFORM_PRODUCTS = [
       "Fold a metal part, unfold it correctly, and export a laser-ready DXF — without leaving Blender. Real K-factor bend allowance, bend lines and layered DXF exports.",
     url: "products/sheetfab.html",
     buyUrl: "https://kylian47.gumroad.com/l/sheetfab",
-    thumb: "",
+    thumb: "https://public-files.gumroad.com/99gxrm3kdt995kx03o5poxa36zup",
     tags: ["blender", "sheet-metal", "dxf", "laser-cut", "fabrication"],
     accent: "amber"
   },
@@ -100,7 +100,7 @@ window.TOOLFORM_PRODUCTS = [
       "Shape-aware splitting into build-volume-sized parts with oriented cut planes, caps, connectors and an assembly-fit check before export.",
     url: "products/splitforge.html",
     buyUrl: "https://kylian47.gumroad.com/l/splitforge",
-    thumb: "",
+    thumb: "https://public-files.gumroad.com/hlcamqqf3mure2ni0dbscvgqhfhf",
     tags: ["blender", "3d-printing", "mesh", "fabrication"],
     accent: "rose"
   }

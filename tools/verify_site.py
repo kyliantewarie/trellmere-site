@@ -163,6 +163,16 @@ def main() -> int:
     else:
         bad(f"{empty} empty buyUrl value(s) remain")
 
+    # 6. every product must have a thumbnail/cover image
+    thumbs = re.findall(r'thumb:\s*"([^"]*)"', products_js)
+    if len(thumbs) != 6:
+        bad(f"expected 6 thumb values, found {len(thumbs)}")
+    missing = [t for t in thumbs if not t]
+    if missing:
+        bad(f"{len(missing)} product(s) have no image")
+    else:
+        ok("all 6 products have an image")
+
     print(f"\nTOTAL: {PASS} passed, {FAIL} failed")
     print("\nSETUP REQUIRED BEFORE THE SITE CAN EARN (owner-only):")
     print("  1. (DONE) Live Gumroad links wired in from https://kylian47.gumroad.com/")
