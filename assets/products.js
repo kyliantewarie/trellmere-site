@@ -113,6 +113,6 @@ window.TOOLFORM_CONFIG = {
   signupEndpoint: "",
   /* Verified live Gumroad storefront */
   storeUrl: "https://kylian47.gumroad.com/",
-  siteUrl: "{{SITE_URL}}",
+  siteUrl: "https://kyliantewarie.github.io/toolform-site",
   siteName: "Toolform Digital Products"
 };

@@ -57,10 +57,10 @@ discovered audience. That is exactly what this site is for.
    an autoresponder that attaches `lead-magnets/k-factor-cheat-sheet.pdf`.
    Until then the form shows an honest "not connected yet" message instead of
    silently losing signups.
-2. **Real domain.** Replace every `{{SITE_URL}}` token with your domain in
-   `index.html`, all `canonical` tags, `robots.txt`, `sitemap.xml` and
-   `assets/products.js`. A `gumroad.com` subdomain cannot host this site; use
-   GitHub Pages' free `*.github.io` URL first and add a custom domain later.
+2. **Domain — DONE.** All canonical tags, `robots.txt`, `sitemap.xml` and
+   `assets/products.js` now use the free GitHub Pages URL
+   `https://kyliantewarie.github.io/toolform-site`. To switch to a custom domain
+   later, replace that string everywhere and add a CNAME file.
 3. **Push + enable Pages.**
    ```powershell
    cd passive-income-site

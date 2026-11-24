@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{SITE_URL}}/</loc><priority>1.0</priority></url>
-  <url><loc>{{SITE_URL}}/catalog.html</loc><priority>0.8</priority></url>
-  <url><loc>{{SITE_URL}}/products/sheetfab.html</loc><priority>0.9</priority></url>
-  <url><loc>{{SITE_URL}}/products/backup-guardian.html</loc><priority>0.7</priority></url>
-  <url><loc>{{SITE_URL}}/products/smart-appliance-shield.html</loc><priority>0.7</priority></url>
-  <url><loc>{{SITE_URL}}/products/voltwise.html</loc><priority>0.6</priority></url>
-  <url><loc>{{SITE_URL}}/products/plcnext-blocks.html</loc><priority>0.7</priority></url>
-  <url><loc>{{SITE_URL}}/products/splitforge.html</loc><priority>0.7</priority></url>
-  <url><loc>{{SITE_URL}}/guides/sheet-metal-bend-allowance.html</loc><priority>0.8</priority></url>
-  <url><loc>{{SITE_URL}}/lead-magnets/k-factor-cheat-sheet.html</loc><priority>0.6</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/</loc><priority>1.0</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/catalog.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/products/sheetfab.html</loc><priority>0.9</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/products/backup-guardian.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/products/smart-appliance-shield.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/products/voltwise.html</loc><priority>0.6</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/products/plcnext-blocks.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/products/splitforge.html</loc><priority>0.7</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/guides/sheet-metal-bend-allowance.html</loc><priority>0.8</priority></url>
+  <url><loc>https://kyliantewarie.github.io/toolform-site/lead-magnets/k-factor-cheat-sheet.html</loc><priority>0.6</priority></url>
 </urlset>
