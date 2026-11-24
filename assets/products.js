@@ -161,7 +161,7 @@ window.TOOLFORM_PRODUCTS = [
 window.TOOLFORM_CONFIG = {
   /* e.g. https://buttondown.email/api/emails/embed-subscribe/yourname
      or https://formspree.io/f/yourformid */
-  signupEndpoint: "",
+  signupEndpoint: "https://formsubmit.co/kyliantewarie@gmail.com",
   /* Verified live Gumroad storefront */
   storeUrl: "https://kylian47.gumroad.com/",
   siteUrl: "https://kyliantewarie.github.io/toolform-site",

@@ -55,13 +55,13 @@ discovered audience. That is exactly what this site is for.
 | `tools/verify_site.py` | Integrity checks |
 | `sitemap.xml`, `robots.txt` | Search indexing |
 
-## Before it can earn — 3 remaining setup steps (owner-only)
+## Before it can earn — 2 remaining setup steps (owner-only)
 
-1. **Email delivery.** Set `signupEndpoint` in `assets/products.js` to a free form
-   endpoint (Formspree form ID, Buttondown embed API URL, etc.) and connect it to
-   an autoresponder that attaches `lead-magnets/k-factor-cheat-sheet.pdf`.
-   Until then the form shows an honest "not connected yet" message instead of
-   silently losing signups.
+1. **Email delivery — DONE.** The form POSTs to FormSubmit; submissions are
+   emailed to `kyliantewarie@gmail.com` and the visitor is redirected to
+   `lead-magnets/thanks.html`, which delivers the PDF instantly. One owner step
+   remains: click the one-time confirmation link in FormSubmit's activation email.
+   Optionally replace the visible address with the private alias FormSubmit issues.
 2. **Domain — DONE.** All canonical tags, `robots.txt`, `sitemap.xml` and
    `assets/products.js` now use the free GitHub Pages URL
    `https://kyliantewarie.github.io/toolform-site`. To switch to a custom domain

@@ -90,33 +90,17 @@
     if (!form) return;
     const msg = document.getElementById("signup-msg");
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!config.signupEndpoint) {
-        msg.className = "form-msg err";
-        msg.textContent = "Signups are not connected yet. Set signupEndpoint in assets/products.js (see README.md).";
-        return;
-      }
       const email = form.querySelector('input[type="email"]').value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        e.preventDefault();
         msg.className = "form-msg err";
         msg.textContent = "Please enter a valid email address.";
         return;
       }
+      // Native POST to FormSubmit works; the AJAX endpoint is unreliable.
+      // FormSubmit redirects to the _next thank-you page, which delivers the PDF.
       msg.className = "form-msg";
       msg.textContent = "Sending…";
-      fetch(config.signupEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ email: email, source: location.pathname })
-      }).then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        msg.className = "form-msg ok";
-        msg.textContent = "You're on the list. Your free cheat sheet is on its way.";
-        form.reset();
-      }).catch(function () {
-        msg.className = "form-msg err";
-        msg.textContent = "Something went wrong. Please try again in a moment.";
-      });
     });
   }
 
