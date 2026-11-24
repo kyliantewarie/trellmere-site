@@ -1,18 +1,33 @@
-# Review before publishing — NOTHING HAS BEEN PUBLISHED
+# Review before publishing — STEP 1 COMPLETE (drafts only)
 
-Status as of this review: **no listings created, no products changed, no prices changed.**
+Status: **two DRAFT listings created. Nothing is published. No existing product was changed.**
 
-Read-only verification against the Gumroad API:
+Read-only verification after step 1:
 
 ```
-GET /v2/user       -> success=True, name=kylian
-GET /v2/products   -> success=True, live product count=4
-GET /v2/categories -> success=True
+GET /v2/products -> total products = 6
+  False  $12        SplitForge (draft)
+  False  $29        SheetFab (draft)
+  True   €24+       VoltWise Pro Kit        (unchanged)
+  True   €0+        Backup Guardian         (unchanged)
+  True   €50        PLC Function Blocks     (unchanged)
+  True   €0+        Smart Appliance Shield  (unchanged)
 ```
 
-The only write attempt was `POST /v2/products` with **no price**, which Gumroad
-rejected with `"New products should be created with a price"`. No object was created.
-The product count is still 4.
+## Drafts created in step 1
+
+| Product | Product ID | Draft URL | Price | Category | Published |
+|---|---|---|---|---|---|
+| SheetFab | `JufQeRDRLZjpwb2Y1o1vDA==` | https://kylian47.gumroad.com/l/bgysy | $29 | `3d/3d-assets/blender` | **false** |
+| SplitForge | `ABdHnDV6r0Vj4YqFibSvfQ==` | https://kylian47.gumroad.com/l/mgamhs | $12 | `3d/3d-assets/blender` | **false** |
+
+Both drafts have their full descriptions saved (1,164 and 1,326 characters).
+Neither has a file attached yet — that is step 2, and it will **not** be done without
+your explicit instruction.
+
+You can inspect the drafts by logging into Gumroad → Products → (look for the two
+unpublished entries). The `/l/bgysy` and `/l/mgamhs` URLs will not serve a live
+sales page until published.
 
 ---
 
@@ -106,11 +121,11 @@ The product count is still 4.
 
 ---
 
-## What I will do only after your approval
+## Remaining steps — each needs your explicit instruction
 
-1. Create **draft** listings for both products (nothing visible to buyers).
+1. ~~Create draft listings for both products.~~ **DONE (step 1).**
 2. Upload and attach the two zips via Gumroad's file-upload API; verify each file URL.
-3. Report the draft product URLs to you for manual inspection in the Gumroad dashboard.
+3. Wait for you to inspect the drafts in the Gumroad dashboard.
 4. **Only then**, on a separate explicit instruction, publish them and update
    `assets/products.js` in the Toolform storefront with the real buy URLs.
 
