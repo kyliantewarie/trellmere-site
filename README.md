@@ -40,7 +40,7 @@ discovered audience. That is exactly what this site is for.
 | `index.html` | Homepage: hero, featured products, lead-magnet signup, guide links |
 | `catalog.html` | Full product catalog (renders from `assets/products.js`) |
 | `products/*.html` | Six SEO product pages with JSON-LD where relevant |
-| `guides/sheet-metal-bend-allowance.html` | Long-form SEO article targeting buyer keywords |
+| `guides/*.html` | Three SEO articles targeting buyer keywords (sheet metal, HA backups, IoT privacy) |
 | `lead-magnets/k-factor-cheat-sheet.html` | Free printable value exchange for email signups |
 | `lead-magnets/k-factor-cheat-sheet.pdf` | Ready-to-email PDF (verified, 1 page, 3.9 KB) |
 | `assets/products.js` | **Single source of truth** for product data + config |
