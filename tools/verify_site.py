@@ -136,6 +136,24 @@ def main() -> int:
         else:
             ok(f"product '{pid}' has page + buy slot")
 
+    # 3b. structured-data host must match the product (guards copy/paste errors)
+    blender_ids = {"sheetfab", "splitforge"}
+    for pid, page in zip(ids, pages):
+        page_path = ROOT / page
+        if not page_path.is_file():
+            continue
+        match = re.search(r'"operatingSystem"\s*:\s*"([^"]+)"', page_path.read_text(encoding="utf-8"))
+        if not match:
+            bad(f"product '{pid}' has no operatingSystem in structured data")
+            continue
+        host = match.group(1)
+        if "PLCnext" in host and pid != "plcnext-blocks":
+            bad(f"product '{pid}' wrongly claims PLCnext as its host: {host}")
+        elif "Blender" in host and pid not in blender_ids:
+            bad(f"product '{pid}' wrongly claims Blender as its host: {host}")
+        else:
+            ok(f"product '{pid}' structured-data host is plausible: {host}")
+
     # 4. placeholder domain must be a single consistent token (documented setup step)
     for rel in ("robots.txt", "sitemap.xml", "index.html", "catalog.html"):
         text = (ROOT / rel).read_text(encoding="utf-8")
