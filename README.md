@@ -20,6 +20,8 @@ Gumroad store: **https://kylian47.gumroad.com/**
 | PLC IEC 61131 Function Blocks | `/l/sdjow` | €50 | live buy button |
 | SheetFab | `/l/sheetfab` | $29 launch | live buy button |
 | SplitForge | `/l/splitforge` | $12 launch / $15 standard | live buy button |
+| IIoT Pro | `/l/iiot-pro` | €89 | live buy button |
+| DraftForge | `/l/draftforge` | $29 launch | live buy button |
 | DraftForge | `/l/draftforge` | $29 launch / $39 standard | live buy button |
 
 All seven product URLs returned **HTTP 200** and `published=true` in the Gumroad API.
@@ -40,7 +42,7 @@ discovered audience. That is exactly what this site is for.
 |---|---|
 | `index.html` | Homepage: hero, featured products, lead-magnet signup, guide links |
 | `catalog.html` | Full product catalog (renders from `assets/products.js`) |
-| `products/*.html` | Eight SEO product pages with JSON-LD where relevant (IIoT Pro is a filled draft, buy button disabled until the owner publishes) |
+| `products/*.html` | Eight SEO product pages with JSON-LD where relevant |
 | `guides/*.html` | Three SEO articles targeting buyer keywords (sheet metal, HA backups, IoT privacy) |
 | `lead-magnets/k-factor-cheat-sheet.html` | Free printable value exchange for email signups |
 | `lead-magnets/k-factor-cheat-sheet.pdf` | Ready-to-email PDF (verified, 1 page, 3.9 KB) |

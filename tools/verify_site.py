@@ -173,9 +173,9 @@ def main() -> int:
         else:
             bad(f"non-Gumroad buyUrl: {url}")
     empty = len(re.findall(r'buyUrl:\s*""', products_js))
-    upcoming = {"iiot-pro"}  # draft created, owner reviews before publishing
+    upcoming: set[str] = set()  # all products published
     if len(real_urls) == len(ids) - len(upcoming) and empty == len(upcoming):
-        ok(f"{len(real_urls)} live buy URLs, {empty} intentionally disabled (owner review pending)")
+        ok(f"{len(real_urls)} live buy URLs, {empty} disabled")
     else:
         bad(f"expected {len(ids) - len(upcoming)} live Gumroad links and "
             f"{len(upcoming)} upcoming, found {len(real_urls)} live and {empty} upcoming")

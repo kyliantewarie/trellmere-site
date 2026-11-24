@@ -130,11 +130,11 @@ window.TOOLFORM_PRODUCTS = [
     category: "PLCnext / Industrial",
     price: "€89",
     priceNote: "launch price · one-time",
-    badge: "Coming soon",
+    badge: "New",
     summary:
-      "MQTT, OPC UA, Modbus, JSON and REST logic for PLCnext Engineer 2026.6. Imported and rebuilt without errors; awaiting owner review before publication.",
+      "MQTT, OPC UA, Modbus, JSON and REST logic for PLCnext Engineer 2026.6. Imported and rebuilt without errors. Independent third-party product.",
     url: "products/iiot-pro.html",
-    buyUrl: "",
+    buyUrl: "https://kylian47.gumroad.com/l/iiot-pro",
     thumb: "assets/listing-art/iiot-pro-cover-1280x720.png",
     tags: ["plcnext", "industrial", "mqtt", "opcua", "modbus", "json", "rest"],
     accent: "blue"
