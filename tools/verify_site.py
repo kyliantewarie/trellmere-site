@@ -147,7 +147,7 @@ def main() -> int:
             bad(f"product '{pid}' has no operatingSystem in structured data")
             continue
         host = match.group(1)
-        if "PLCnext" in host and pid not in {"plcnext-blocks", "iiot-pro"}:
+        if "PLCnext" in host and pid not in {"plcnext-blocks", "iiot-pro", "edgestack"}:
             bad(f"product '{pid}' wrongly claims PLCnext as its host: {host}")
         elif "Blender" in host and pid not in blender_ids:
             bad(f"product '{pid}' wrongly claims Blender as its host: {host}")

@@ -138,6 +138,22 @@ window.TOOLFORM_PRODUCTS = [
     thumb: "assets/listing-art/iiot-pro-cover-1280x720.png",
     tags: ["plcnext", "industrial", "mqtt", "opcua", "modbus", "json", "rest"],
     accent: "blue"
+  },
+  {
+    id: "edgestack",
+    name: "EdgeStack for PLCnext",
+    tagline: "Turn-key edge IoT stack for PLCnext Control",
+    category: "PLCnext / Function extension",
+    price: "$49",
+    priceNote: "$89 commercial licence · one-time",
+    badge: "New",
+    summary:
+      "Deploy a low-RAM Docker monitoring stack — Node-RED, MQTT, InfluxDB and Grafana — on an AXC F controller in minutes, with dashboards, backup scripts and a field manual.",
+    url: "products/edgestack.html",
+    buyUrl: "https://kylian47.gumroad.com/l/jvzcmc",
+    thumb: "https://public-files.gumroad.com/cz2l915cc700j0n31yav4ov1i5gm",
+    tags: ["plcnext", "industrial", "docker", "grafana", "mqtt", "monitoring"],
+    accent: "teal"
   }
 ];
 
