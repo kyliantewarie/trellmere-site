@@ -34,5 +34,5 @@
 
 <h3>Compatibility &amp; confidence</h3>
 <p>Tested on Windows with Blender 4.2.23 LTS and 5.3.0. The code is platform-independent; macOS and Linux are untested.</p>
-<p><strong>Verified, not claimed:</strong> 235 automated checks, 43 artifact checks, a strict DXF audit and real smoke tests on two Blender versions.</p>
+<p><strong>Verified, not claimed:</strong> 236 automated checks, 43 artifact checks, a strict DXF audit and real smoke tests on two Blender versions.</p>
 <p>Everything runs locally. No cloud, no telemetry, no licence server, no subscription.</p>

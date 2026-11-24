@@ -38,6 +38,6 @@ Sheet-metal fabricators, product designers and makers who model in Blender and c
 
 Tested on Windows with Blender 4.2.23 LTS and 5.3.0. Code is platform-independent; macOS and Linux are untested.
 
-**Verified, not claimed:** 235 automated checks, 43 artifact checks, a strict DXF audit, and real smoke tests on two Blender versions.
+**Verified, not claimed:** 236 automated checks, 43 artifact checks, a strict DXF audit, and real smoke tests on two Blender versions.
 
 Everything runs locally. No cloud, no telemetry, no licence server, no subscription.

@@ -120,7 +120,7 @@ sales page until published.
 > are estimates — bend a test coupon and measure it before production.
 >
 > Compatibility: Blender 4.2 LTS+, tested on Windows with 4.2.23 and 5.3.0.
-> GPL-3.0-or-later; source ships with the extension. 235 automated checks.
+> GPL-3.0-or-later; source ships with the extension. 236 automated checks.
 
 ---
 
