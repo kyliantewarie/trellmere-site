@@ -146,20 +146,22 @@ def main() -> int:
         else:
             ok(f"{rel} has a concrete domain")
 
-    # 5. buy links must be real Gumroad URLs; unpublished products stay empty
+    # 5. every product must have a real Gumroad URL; no placeholders left
     real_urls = re.findall(r'buyUrl:\s*"(https://[^"]+)"', products_js)
     for url in real_urls:
         if url.startswith("https://kylian47.gumroad.com/"):
             ok(f"live Gumroad link: {url}")
         else:
             bad(f"non-Gumroad buyUrl: {url}")
-    if len(real_urls) < 4:
-        bad(f"expected >= 4 live Gumroad links, found {len(real_urls)}")
-    empty = len(re.findall(r'buyUrl:\s*""', products_js))
-    if empty == 2:
-        ok("2 unpublished products render disabled 'Coming soon' buttons")
+    if len(real_urls) == 6:
+        ok("all 6 products have live Gumroad buy URLs")
     else:
-        bad(f"expected 2 intentionally empty buyUrl values, found {empty}")
+        bad(f"expected 6 live Gumroad links, found {len(real_urls)}")
+    empty = len(re.findall(r'buyUrl:\s*""', products_js))
+    if empty == 0:
+        ok("no empty/placeholder buy buttons remain")
+    else:
+        bad(f"{empty} empty buyUrl value(s) remain")
 
     print(f"\nTOTAL: {PASS} passed, {FAIL} failed")
     print("\nSETUP REQUIRED BEFORE THE SITE CAN EARN (owner-only):")

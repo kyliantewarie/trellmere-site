@@ -3,8 +3,7 @@
  * Buy URLs and prices verified live against https://kylian47.gumroad.com/
  * on 24 November 2026.
  *
- * SheetFab and SplitForge are NOT published yet — their buyUrl is intentionally
- * empty so the site renders a disabled, honestly-labelled button.
+ * All six products are published and have working Gumroad buy URLs.
  */
 window.TOOLFORM_PRODUCTS = [
   {
@@ -13,13 +12,13 @@ window.TOOLFORM_PRODUCTS = [
     tagline: "Sheet-metal flat patterns in Blender",
     category: "Blender add-on",
     price: "$29",
-    priceNote: "planned · not published yet",
-    badge: "Coming soon",
+    priceNote: "launch price · one-time",
+    badge: "New",
     featured: true,
     summary:
       "Fold a metal part, unfold it correctly, and export a laser-ready DXF — without leaving Blender. Real K-factor bend allowance, bend lines and layered DXF exports.",
     url: "products/sheetfab.html",
-    buyUrl: "",
+    buyUrl: "https://kylian47.gumroad.com/l/sheetfab",
     thumb: "",
     tags: ["blender", "sheet-metal", "dxf", "laser-cut", "fabrication"],
     accent: "amber"
@@ -95,12 +94,12 @@ window.TOOLFORM_PRODUCTS = [
     tagline: "Split large models for 3D printing",
     category: "Blender add-on",
     price: "$12",
-    priceNote: "planned · not published yet",
-    badge: "Coming soon",
+    priceNote: "launch · $15 standard",
+    badge: "New",
     summary:
       "Shape-aware splitting into build-volume-sized parts with oriented cut planes, caps, connectors and an assembly-fit check before export.",
     url: "products/splitforge.html",
-    buyUrl: "",
+    buyUrl: "https://kylian47.gumroad.com/l/splitforge",
     thumb: "",
     tags: ["blender", "3d-printing", "mesh", "fabrication"],
     accent: "rose"

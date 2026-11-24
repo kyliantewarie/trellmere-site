@@ -18,16 +18,20 @@ Gumroad store: **https://kylian47.gumroad.com/**
 | Backup Guardian | `/l/kgbmhi` | Pay what you want (€9 suggested) | live buy button |
 | VoltWise Pro Kit | `/l/nsfwqe` | €24, pay what you want | live buy button |
 | PLC IEC 61131 Function Blocks | `/l/sdjow` | €50 | live buy button |
-| SheetFab | — | not published | "Coming soon" |
-| SplitForge | — | not published | "Coming soon" |
+| SheetFab | `/l/sheetfab` | $29 launch | live buy button |
+| SplitForge | `/l/splitforge` | $12 launch / $15 standard | live buy button |
 
-All four live product URLs returned **HTTP 200**. All four have **0 ratings** —
-the products exist but have no discovered audience. That is exactly what this site is for.
+All six product URLs returned **HTTP 200** and `published=true` in the Gumroad API.
+The two Blender add-ons were published by the owner on 24 Nov 2026 after the
+review recorded in `REVIEW_BEFORE_PUBLISH.md` and `ADVERSARIAL_AUDIT.md`.
 
-> **Revenue leak worth fixing in Gumroad:** three listings are *pay what you want*
-> with a €0 minimum. Unless buyers tip, those products earn €0. Set a minimum price
-> (or turn off PWYW) for at least Backup Guardian and Smart Appliance Shield.
-> This is a Gumroad dashboard setting I cannot change without your login.
+The four older listings still have **0 ratings** — the products exist but have no
+discovered audience. That is exactly what this site is for.
+
+> **Pricing note:** two older listings are *pay what you want* with €9 / €19
+> suggested amounts (not €0). If you want guaranteed revenue from them, set a
+> minimum price in the Gumroad dashboard — a setting I cannot change without
+> your login.
 
 ## What is here
 

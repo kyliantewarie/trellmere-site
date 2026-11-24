@@ -1,6 +1,16 @@
-# Review before publishing — STEP 1 COMPLETE (drafts only)
+# Review before publishing — CLOSED (both published by owner)
 
-Status: **two DRAFT listings created. Nothing is published. No existing product was changed.**
+Status on 24 Nov 2026: **the owner published both listings.** The Toolform
+storefront now has live buy buttons for all six products:
+`/l/sheetfab` and `/l/splitforge` return HTTP 200 and the API reports
+`published=true`. Everything below is the historical record of how the drafts
+were prepared and reviewed.
+
+---
+
+## Original status at creation (kept for the record)
+
+**Two DRAFT listings were created. Nothing was published at that time. No existing product was changed.**
 
 Read-only verification after step 1:
 

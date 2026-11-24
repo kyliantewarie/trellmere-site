@@ -1,5 +1,9 @@
 # Adversarial audit — Gumroad drafts (read-only)
 
+**Update 24 Nov 2026:** the owner published both listings after this audit.
+The Toolform storefront was updated with their real buy URLs; the audit findings
+below remain the historical record.
+
 An independent reviewer agent hit the provider usage limit, so the audit was
 performed manually with the same skeptical checklist. Every claim was attacked
 with live read-only API calls, HTTP checks, file hashes and source-document
