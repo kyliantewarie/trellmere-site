@@ -97,7 +97,7 @@ window.TOOLFORM_PRODUCTS = [
     name: "IEC 61131 Control Blocks",
     tagline: "Production-ready PLCnext function blocks",
     category: "Industrial / PLCnext",
-    price: "€50",
+    price: "€25",
     priceNote: "8-block bundle · one-time",
     badge: "",
     summary:
@@ -147,7 +147,7 @@ window.TOOLFORM_PRODUCTS = [
     tagline: "Turn-key edge IoT stack for PLCnext Control",
     category: "PLCnext / Function extension",
     price: "$49",
-    priceNote: "$89 commercial licence · one-time",
+    priceNote: "$49 one-time · commercial use included",
     badge: "New",
     summary:
       "Deploy a low-RAM Docker monitoring stack — Node-RED, MQTT, InfluxDB and Grafana — on an AXC F controller in minutes, with dashboards, backup scripts and a field manual.",

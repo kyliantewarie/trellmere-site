@@ -20,7 +20,7 @@ GET /v2/products -> total products = 6
   False  $29        SheetFab (draft)
   True   €24+       VoltWise Pro Kit        (unchanged)
   True   €0+        Backup Guardian         (unchanged)
-  True   €50        PLC Function Blocks     (unchanged)
+  True   €25        PLC Function Blocks     (unchanged)
   True   €0+        Smart Appliance Shield  (unchanged)
 ```
 
@@ -88,7 +88,7 @@ sales page until published.
 |---|---|---|
 | VoltWise Pro Kit | `0hVADYYcKifU-DGFdHMicQ==` | €24 |
 | Backup Guardian | `aZ6XGPFkWzmfHV6icjB9wg==` | PWYW, €9 suggested |
-| PLC IEC 61131-3 Function Blocks | `H-lrODUgiKKyub1BE_EQUA==` | €50 |
+| PLC IEC 61131-3 Function Blocks | `H-lrODUgiKKyub1BE_EQUA==` | €25 |
 | Smart Appliance Privacy Shield | `3Y0wza66MbQeWoZbShezXw==` | PWYW, €19 suggested |
 
 ---

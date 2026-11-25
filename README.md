@@ -17,7 +17,7 @@ Gumroad store: **https://kylian47.gumroad.com/**
 | Smart Appliance Privacy Shield | `/l/vamzm` | Pay what you want (€19 suggested) | live buy button |
 | Backup Guardian | `/l/kgbmhi` | Pay what you want (€9 suggested) | live buy button |
 | VoltWise Pro Kit | `/l/nsfwqe` | €24, pay what you want | live buy button |
-| IEC 61131 Control Blocks | `/l/sdjow` | €50 | live buy button |
+| IEC 61131 Control Blocks | `/l/sdjow` | €25 | live buy button |
 | SheetFab | `/l/sheetfab` | $29 launch | live buy button |
 | SplitForge | `/l/splitforge` | $12 launch / $15 standard | live buy button |
 | IIoT Pro | `/l/iiot-pro` | €89 | live buy button |
