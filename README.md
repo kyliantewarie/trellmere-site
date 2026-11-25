@@ -109,5 +109,7 @@ python tools/verify_site.py
 python -m http.server 8000   # http://localhost:8000
 ```
 
-Latest result: **60 passed, 0 failed** — all internal links resolve, all HTML
-tags balance, and all 9 live Gumroad links are present and well-formed.
+Latest result: **152 passed, 0 failed** — internal links, canonical tags,
+sitemap targets, duplicate IDs, JSON-LD validity, price parity between
+`products.js`, visible prices and structured data, no-JS fallbacks, and all 9
+live Gumroad links are checked.
