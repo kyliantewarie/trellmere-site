@@ -81,8 +81,8 @@ window.TOOLFORM_PRODUCTS = [
     name: "VoltWise Pro Kit",
     tagline: "Safety-first home energy scheduling",
     category: "Home Assistant / beta",
-    price: "€24",
-    priceNote: "pay what you want",
+    price: "Pay what you want",
+    priceNote: "€24 suggested · one-time",
     badge: "Beta",
     summary:
       "Dynamic-programming battery/EV scheduler with a post-optimisation safety audit, stress testing and a local web UI. Open source, signed releases.",

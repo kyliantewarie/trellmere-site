@@ -13,6 +13,7 @@ Usage: python tools/verify_site.py
 from __future__ import annotations
 
 import html.parser
+import json
 import re
 import sys
 from pathlib import Path
@@ -214,12 +215,72 @@ def main() -> int:
         target = (ROOT / thumb).resolve()
         (ok if target.is_file() else bad)(f"local product image exists: {thumb}")
 
+
+    # 7. sitemap targets, canonical tags, duplicate ids, JSON-LD validity
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap):
+        rel = loc.split("toolform-site/")[-1] or "index.html"
+        (ok if (ROOT / rel).is_file() else bad)(f"sitemap target exists: {rel}")
+    for page_file in sorted(ROOT.rglob("*.html")):
+        if ".git" in page_file.parts:
+            continue
+        page_text = page_file.read_text(encoding="utf-8")
+        canon = re.findall(r'<link rel="canonical" href="([^"]+)"', page_text)
+        (ok if len(canon) == 1 and canon[0].startswith("https://kyliantewarie.github.io/toolform-site/")
+         else bad)(f"canonical tag: {page_file.relative_to(ROOT)}")
+        element_ids = re.findall(r'\sid="([^"]+)"', page_text)
+        dup = sorted({i for i in element_ids if element_ids.count(i) > 1})
+        (ok if not dup else bad)(f"no duplicate ids: {page_file.relative_to(ROOT)}")
+        for ld_block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page_text, re.S):
+            try:
+                json.loads(ld_block)
+                ok(f"JSON-LD parses: {page_file.relative_to(ROOT)}")
+            except json.JSONDecodeError as exc:
+                bad(f"JSON-LD invalid: {page_file.relative_to(ROOT)} ({exc})")
+
+    # 8. price parity between products.js, visible price and structured data
+    triples = re.findall(
+        r'id:\s*"([^"]+)",.*?price:\s*"([^"]+)",.*?url:\s*"([^"]+)"', products_js, re.S
+    )
+    if len(triples) != len(ids):
+        bad(f"parsed {len(triples)} product prices for {len(ids)} products")
+    for pid, js_price, url in triples:
+        page_file = ROOT / url
+        if not page_file.is_file():
+            bad(f"price check: missing page {url}")
+            continue
+        page_text = page_file.read_text(encoding="utf-8")
+        visible = re.search(r'<div class="big-price">([^<]+)</div>', page_text)
+        if visible and visible.group(1).strip() != js_price.strip():
+            bad(f"price mismatch {pid}: js={js_price!r} page={visible.group(1).strip()!r}")
+        else:
+            ok(f"price matches page: {pid}")
+        ld_match = re.search(r'<script type="application/ld\+json">(.*?)</script>', page_text, re.S)
+        if ld_match:
+            data = json.loads(ld_match.group(1))
+            offer = data.get("offers")
+            pwyw = js_price.lower().startswith("pay what you want")
+            if pwyw and offer:
+                bad(f"PWYW product has fixed Offer price: {pid}")
+            elif offer and re.sub(r"\D", "", js_price) != re.sub(r"\D", "", str(offer.get("price", ""))):
+                bad(f"price mismatch {pid}: js={js_price!r} JSON-LD={offer.get('price')!r}")
+            else:
+                ok(f"price matches structured data: {pid}")
+
+    # 9. no-JS fallbacks for critical content
+    for page_file in [ROOT / "index.html", ROOT / "catalog.html"] + [ROOT / u for _, _, u in triples]:
+        if page_file.is_file() and "<noscript>" not in page_file.read_text(encoding="utf-8"):
+            bad(f"no no-JS fallback: {page_file.relative_to(ROOT)}")
+        elif page_file.is_file():
+            ok(f"no-JS fallback present: {page_file.relative_to(ROOT)}")
+
     print(f"\nTOTAL: {PASS} passed, {FAIL} failed")
-    print("\nSETUP REQUIRED BEFORE THE SITE CAN EARN (owner-only):")
+    print("\nSETUP STATUS (owner-only):")
     print("  1. (DONE) Live Gumroad links wired in from https://kylian47.gumroad.com/")
-    print("  2. Set signupEndpoint in assets/products.js (email delivery)")
-    print("  3. Replace {{SITE_URL}} with your real domain (canonical tags, sitemap, robots)")
-    print("  4. Deploy the folder to GitHub Pages / Cloudflare Pages / Netlify")
+    print("  2. (NOT NEEDED) Gumroad delivers the free lead magnet; signupEndpoint is intentionally blank")
+    print("  3. (DONE) Canonical tags, sitemap and robots use concrete URLs")
+    print("  4. DEPLOY: commit and push to main so GitHub Pages serves the current local tree")
+    print("  5. SUPERHIVE: SheetFab submitted for review; add its product URL when approved")
     return 1 if FAIL else 0
 
 

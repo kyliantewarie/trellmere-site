@@ -9,7 +9,7 @@
   --line-soft: #1e2937;
   --text: #e8eef6;
   --muted: #9aabc0;
-  --faint: #6b7d93;
+  --faint: #93a6bd;
   --accent: #e9a23b;
   --accent-2: #59c6c0;
   --amber: #e9a23b;
@@ -355,3 +355,24 @@ section { padding: 72px 0; }
 .mb-0 { margin-bottom: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .not-configured { display: block; color: #f3b0b0; font-size: .78rem; margin-top: 8px; }
+
+/* ---------- Accessibility and mobile usability ---------- */
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+html { scroll-padding-top: 82px; }
+.window-body { overflow-x: auto; }
+.btn-sm { min-height: 40px; }
+
+@media (max-width: 759px) {
+  .header-inner { flex-wrap: wrap; gap: 8px 14px; padding: 8px 0; }
+  .brand small { display: none; }
+  .nav { gap: 2px; flex-wrap: wrap; }
+  .nav a, .breadcrumb a, .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px;
+  }
+  .detail-buy { order: -1; position: static; }
+  section { padding: 48px 0; }
+  .hero { padding: 56px 0; }
+}

@@ -91,10 +91,13 @@
   }
 
   function setActiveNav() {
-    const here = location.pathname.split("/").pop() || "index.html";
+    const here = location.pathname.replace(/^\//, "").replace(/^toolform-site\//, "") || "index.html";
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       const target = a.getAttribute("data-nav");
-      if (target === here || (here === "" && target === "index.html")) a.classList.add("active");
+      const active = target === here
+        || (here.startsWith("products/") && target === "catalog.html")
+        || (here.startsWith("guides/") && target === "guides/index.html");
+      if (active) a.classList.add("active");
     });
   }
 
