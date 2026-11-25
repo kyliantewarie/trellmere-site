@@ -161,7 +161,7 @@ window.TOOLFORM_PRODUCTS = [
 window.TOOLFORM_CONFIG = {
   /* e.g. https://buttondown.email/api/emails/embed-subscribe/yourname
      or https://formspree.io/f/yourformid */
-  signupEndpoint: "https://webhook.site/14d77029-d564-4322-a384-20bbc9431e9d",
+  signupEndpoint: "",  // Gumroad handles free lead-magnet delivery; no form backend needed
   /* Verified live Gumroad storefront */
   storeUrl: "https://kylian47.gumroad.com/",
   siteUrl: "https://kyliantewarie.github.io/toolform-site",

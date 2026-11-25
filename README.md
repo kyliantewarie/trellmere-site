@@ -57,14 +57,12 @@ discovered audience. That is exactly what this site is for.
 
 ## Before it can earn — 2 remaining setup steps (owner-only)
 
-1. **Lead capture — working, with a caveat.** With no email/account available,
-   the form POSTs to a temporary Webhook.site inbox (endpoint in
-   `assets/products.js` and `tools/lead_capture_endpoint.txt`) and the response
-   redirects to `lead-magnets/thanks.html`, which delivers the PDF instantly.
-   **Limits:** the inbox expires after ~7 days of inactivity and its dashboard
-   URL is visible in the page source, so captured emails are not private. Replace
-   it with a real form backend (Formspree/Buttondown/FormSubmit with a mailbox)
-   as soon as one is available.
+1. **Lead capture — DONE, no email provider needed.** The homepage CTA points to
+   the free Gumroad product `https://kylian47.gumroad.com/l/k-factor-cheat-sheet`.
+   Gumroad captures the buyer's email at checkout, delivers the PDF automatically
+   and lets you export buyers at any time. No webhook, no activation email, no
+   expiring inbox. The old `thanks.html` and webhook helper files are retained for
+   reference only and are no longer linked from the homepage.
 2. **Domain — DONE.** All canonical tags, `robots.txt`, `sitemap.xml` and
    `assets/products.js` now use the free GitHub Pages URL
    `https://kyliantewarie.github.io/toolform-site`. To switch to a custom domain
