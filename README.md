@@ -17,15 +17,14 @@ Gumroad store: **https://kylian47.gumroad.com/**
 | Smart Appliance Privacy Shield | `/l/vamzm` | Pay what you want (€19 suggested) | live buy button |
 | Backup Guardian | `/l/kgbmhi` | Pay what you want (€9 suggested) | live buy button |
 | VoltWise Pro Kit | `/l/nsfwqe` | €24, pay what you want | live buy button |
-| PLC IEC 61131 Function Blocks | `/l/sdjow` | €50 | live buy button |
+| IEC 61131 Control Blocks | `/l/sdjow` | €50 | live buy button |
 | SheetFab | `/l/sheetfab` | $29 launch | live buy button |
 | SplitForge | `/l/splitforge` | $12 launch / $15 standard | live buy button |
 | IIoT Pro | `/l/iiot-pro` | €89 | live buy button |
-| DraftForge | `/l/draftforge` | $29 launch | live buy button |
-| EdgeStack for PLCnext | `/l/jvzcmc` | $49 / $89 | live buy button |
 | DraftForge | `/l/draftforge` | $29 launch / $39 standard | live buy button |
+| EdgeStack for PLCnext | `/l/jvzcmc` | $49 / $89 | live buy button |
 
-All seven product URLs returned **HTTP 200** and `published=true` in the Gumroad API.
+All nine product URLs returned **HTTP 200** and `published=true` in the Gumroad API.
 The two Blender add-ons and DraftForge were published by the owner on 24 Nov 2026;
 DraftForge's release evidence is in `..\draftforge\VERIFICATION.md`.
 
@@ -54,6 +53,12 @@ discovered audience. That is exactly what this site is for.
 | `.github/workflows/deploy.yml` | Verify + deploy to GitHub Pages on push |
 | `tools/verify_site.py` | Integrity checks |
 | `sitemap.xml`, `robots.txt` | Search indexing |
+
+**Superhive:** SheetFab is submitted for review and SplitForge is queued behind
+approval. Both detail pages show a disabled "Superhive — pending approval"
+button driven by the empty `marketplaceUrl` fields in `assets/products.js`.
+When the owner supplies the approved product URLs, set those fields to the real
+`https://superhivemarket.com/...` links and the buttons go live automatically.
 
 ## Before it can earn — 2 remaining setup steps (owner-only)
 
@@ -104,6 +109,5 @@ python tools/verify_site.py
 python -m http.server 8000   # http://localhost:8000
 ```
 
-Latest result: **34 passed, 0 failed** — all internal links resolve, all HTML
-tags balance, all 4 live Gumroad links are present and well-formed, unpublished
-products are honestly labelled.
+Latest result: **60 passed, 0 failed** — all internal links resolve, all HTML
+tags balance, and all 9 live Gumroad links are present and well-formed.

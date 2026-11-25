@@ -136,6 +136,25 @@ def main() -> int:
         else:
             ok(f"product '{pid}' has page + buy slot")
 
+    # 3a. Superhive slots exist for the two marketplace submissions, and any
+    # configured marketplace URL must be a real Superhive URL.
+    pending_marketplace = {"sheetfab", "splitforge"}
+    configured = re.findall(r'marketplaceUrl:\s*"([^"]+)"', products_js)
+    for url in configured:
+        if url and not url.startswith("https://superhivemarket.com/"):
+            bad(f"non-Superhive marketplaceUrl: {url}")
+    for pid in pending_marketplace:
+        page_path = ROOT / "products" / f"{pid}.html"
+        if not page_path.is_file():
+            bad(f"{pid}: product page missing for marketplace slot")
+        elif f'data-marketplace-for="{pid}"' not in page_path.read_text(encoding="utf-8"):
+            bad(f"{pid}: missing Superhive slot")
+    if all(f'data-marketplace-for="{pid}"' in (ROOT / "products" / f"{pid}.html").read_text(encoding="utf-8")
+           for pid in pending_marketplace):
+        ok("Superhive slots present for SheetFab and SplitForge")
+        if all(not u for u in configured):
+            ok("both Superhive buttons render as disabled pending approval")
+
     # 3b. structured-data host must match the product (guards copy/paste errors)
     blender_ids = {"sheetfab", "splitforge"}
     for pid, page in zip(ids, pages):

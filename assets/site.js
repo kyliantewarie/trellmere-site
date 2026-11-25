@@ -1,4 +1,4 @@
-/* Shared storefront behaviour — product cards, buy buttons, signup form, nav. */
+/* Shared storefront behaviour — product cards, buy buttons, marketplace links, nav. */
 (function () {
   "use strict";
 
@@ -58,10 +58,23 @@
     });
   }
 
+  function marketplaceButton(p) {
+    const klass = "btn btn-ghost btn-block";
+    if (!p.marketplaceUrl) {
+      return '<span class="' + klass + ' is-disabled" title="Submitted for review">Superhive — pending approval</span>' +
+        '<span class="not-configured">Marketplace review in progress</span>';
+    }
+    return '<a class="' + klass + '" href="' + esc(p.marketplaceUrl) + '" rel="noopener">Get it on Superhive →</a>';
+  }
+
   function renderBuySlots() {
     document.querySelectorAll("[data-buy-for]").forEach(function (el) {
       const p = products.find(function (x) { return x.id === el.getAttribute("data-buy-for"); });
       if (p) el.innerHTML = buyButton(p, el.getAttribute("data-btn-class") || "");
+    });
+    document.querySelectorAll("[data-marketplace-for]").forEach(function (el) {
+      const p = products.find(function (x) { return x.id === el.getAttribute("data-marketplace-for"); });
+      if (p) el.innerHTML = marketplaceButton(p);
     });
   }
 
@@ -85,25 +98,6 @@
     });
   }
 
-  function initSignup() {
-    const form = document.getElementById("signup-form");
-    if (!form) return;
-    const msg = document.getElementById("signup-msg");
-    form.addEventListener("submit", function (e) {
-      const email = form.querySelector('input[type="email"]').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        e.preventDefault();
-        msg.className = "form-msg err";
-        msg.textContent = "Please enter a valid email address.";
-        return;
-      }
-      // Native POST to FormSubmit works; the AJAX endpoint is unreliable.
-      // FormSubmit redirects to the _next thank-you page, which delivers the PDF.
-      msg.className = "form-msg";
-      msg.textContent = "Sending…";
-    });
-  }
-
   function setYear() {
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
@@ -113,7 +107,6 @@
     renderBuySlots();
     renderStoreLinks();
     setActiveNav();
-    initSignup();
     setYear();
   });
 })();

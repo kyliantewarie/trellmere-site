@@ -54,7 +54,7 @@ BD   = 2 · OSSB − BA               # bend deduction: what to subtract from ou
           <li>Cut three strips, 20 mm wide and 100 mm long, from the same sheet as your part.</li>
           <li>Bend them at 90° on the same brake, with the same tooling and radius you'll use for the real part.</li>
           <li>Measure the resulting outside leg lengths, <code>L1</code> and <code>L2</code>, to 0.1 mm.</li>
-          <li>Solve for your actual bend deduction: <code>BD = 20 + 100 − (L1 + L2)</code> — wait, use the original flat length: <code>BD = flat_length − (L1 + L2)</code>.</li>
+          <li>Solve for your actual bend deduction from the original 100 mm strip length: <code>BD = 100 − (L1 + L2)</code>.</li>
           <li>Back out K: <code>BA = 2·OSSB − BD</code>, then <code>K = (BA/θ − R) / t</code>.</li>
           <li>Use that K for the rest of the job, and record it with the material and tooling.</li>
         </ol>
