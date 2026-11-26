@@ -50,6 +50,7 @@ discovered audience. That is exactly what this site is for.
 | `assets/site.js` | Renders cards/buy buttons, handles signup form |
 | `assets/style.css` | Responsive dark theme |
 | `research/PLCnext_OPPORTUNITIES.md` | Ranked PLCnext product opportunities with live market evidence |
+| `research/INDUSTRIAL_PLC_SECURITY_MARKET.md` | Multi-perspective industrial PLC security / AI-attack market research |
 | `.github/workflows/deploy.yml` | Verify + deploy to GitHub Pages on push |
 | `tools/verify_site.py` | Integrity checks |
 | `sitemap.xml`, `robots.txt` | Search indexing |
