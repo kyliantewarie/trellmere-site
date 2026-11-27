@@ -12,11 +12,8 @@
   }
 
   function buyButton(p, cls) {
+    // Every product has a live buyUrl (enforced by tools/verify_site.py).
     const klass = "btn btn-primary " + (cls || "");
-    if (!p.buyUrl) {
-      return '<span class="' + klass + ' is-disabled" title="Not published yet">Coming soon</span>' +
-        '<span class="not-configured">Not published on Gumroad yet</span>';
-    }
     return '<a class="' + klass + '" href="' + esc(p.buyUrl) + '" rel="noopener">Buy now →</a>';
   }
 

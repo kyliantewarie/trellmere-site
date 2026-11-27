@@ -10,15 +10,13 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import json
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
+from gumroad_api import API, api, api_json, load_token, request
+
 ROOT = Path(__file__).resolve().parent.parent
-TOKEN_FILE = ROOT.parent / ".gumroad_token"
-API = "https://api.gumroad.com/v2"
 WORKSPACE = ROOT.parent
 
 PRODUCTS = {
@@ -54,33 +52,8 @@ PRODUCTS = {
 }
 
 
-def request(method: str, url: str, data: bytes | None = None,
-            headers: dict | None = None) -> tuple[int, bytes, dict]:
-    req = urllib.request.Request(url, data=data, method=method,
-                                 headers=headers or {})
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        return resp.status, resp.read(), dict(resp.headers)
-
-
-def api(method: str, path: str, token: str, params: dict | list | None = None) -> dict:
-    url = API + path
-    if isinstance(params, list):
-        pairs = params + [("access_token", token)]
-    else:
-        pairs = list((params or {}).items()) + [("access_token", token)]
-    body = urllib.parse.urlencode(pairs).encode()
-    _, raw, _ = request(method, url, body,
-                        {"Content-Type": "application/x-www-form-urlencoded"})
-    return json.loads(raw.decode("utf-8"))
-
-
-def api_json(method: str, path: str, token: str, payload: dict) -> dict:
-    sep = "&" if "?" in path else "?"
-    url = API + path + sep + urllib.parse.urlencode({"access_token": token})
-    body = json.dumps(payload).encode()
-    _, raw, _ = request(method, url, body, {"Content-Type": "application/json"})
-    return json.loads(raw.decode("utf-8"))
-
+# HTTP helpers (api/api_json/request) are centralised in tools/gumroad_api.py:
+# they send the token as a Bearer header, never in a URL query string.
 
 def get_product(product_id: str, token: str) -> dict:
     r = api("GET", f"/products/{urllib.parse.quote(product_id)}", token)
@@ -226,7 +199,7 @@ def main() -> int:
     if any(k not in PRODUCTS for k in keys):
         print("choose sheetfab, splitforge or all")
         return 2
-    token = TOKEN_FILE.read_text(encoding="utf-8").strip()
+    token = load_token()
     for key in keys:
         fill(key, token)
     return 0

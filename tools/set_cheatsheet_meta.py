@@ -7,7 +7,6 @@ import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOKEN = ROOT.parent / ".gumroad_token"
 PID = "ElW-o1XWWxq_bkLgVu81QA=="
 CATEGORY = "design/industrial-design"
 TAGS = [
@@ -18,21 +17,11 @@ TAGS = [
 
 sys.path.insert(0, str(ROOT / "tools"))
 import gumroad_fill_drafts as g  # noqa: E402
-
-
-def api_get(path: str, token: str) -> dict:
-    import json
-    import urllib.request
-    url = g.API + path + "?access_token=" + urllib.parse.quote(token)
-    with urllib.request.urlopen(
-        urllib.request.Request(url, method="GET", headers={"User-Agent": "meta-setter"}),
-        timeout=120,
-    ) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+from gumroad_api import api_get, load_token  # noqa: E402
 
 
 def main() -> None:
-    token = TOKEN.read_text(encoding="utf-8").strip()
+    token = load_token()
     params: list[tuple[str, str]] = [("category", CATEGORY)]
     params += [("tags[]", t) for t in TAGS]
     r = g.api("PUT", "/products/" + urllib.parse.quote(PID), token, params)

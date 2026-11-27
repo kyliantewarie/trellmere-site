@@ -1,56 +1,74 @@
 # Review before publishing — CLOSED (all listings published by owner)
 
-Status on 24 Nov 2026: **the owner published the listings.** The Toolform
-storefront now has live buy buttons for all nine products. `/l/sheetfab`,
-`/l/splitforge` and `/l/draftforge` return HTTP 200 and the API reports
-`published=true`. Everything below is the historical record of how the earlier
-drafts were prepared and reviewed.
+Status on 24 Nov 2026: **review closed; all nine listings are live.** The
+Toolform storefront has live buy buttons for every product in
+`assets/products.js`. The two Blender add-ons are published at their real
+permalinks, `https://kylian47.gumroad.com/l/sheetfab` and
+`https://kylian47.gumroad.com/l/splitforge`; the API reports `published=true`.
+Everything below the next section is the historical record of how the earlier
+drafts were prepared and reviewed. Statements about "draft" or "unpublished"
+state are **superseded** by the published state recorded here.
 
 ---
 
-## Original status at creation (kept for the record)
+## Current live products (9)
 
-**Two DRAFT listings were created. Nothing was published at that time. No existing product was changed.**
+Prices and permalinks are taken from `assets/products.js`, which is the single
+source of truth for the storefront.
 
-Read-only verification after step 1:
+| Product | Live Gumroad URL | Live price |
+|---|---|---|
+| DraftForge | https://kylian47.gumroad.com/l/draftforge | $29 launch / $39 standard |
+| SheetFab | https://kylian47.gumroad.com/l/sheetfab | $29 launch |
+| Backup Guardian | https://kylian47.gumroad.com/l/kgbmhi | Pay what you want (€9 suggested) |
+| Smart Appliance Privacy Shield | https://kylian47.gumroad.com/l/vamzm | Pay what you want (€19 suggested) |
+| VoltWise Pro Kit | https://kylian47.gumroad.com/l/nsfwqe | Pay what you want (€24 suggested) |
+| IEC 61131 Control Blocks | https://kylian47.gumroad.com/l/sdjow | €25 |
+| SplitForge | https://kylian47.gumroad.com/l/splitforge | $12 launch / $15 standard |
+| IIoT Pro | https://kylian47.gumroad.com/l/iiot-pro | €89 |
+| EdgeStack for PLCnext | https://kylian47.gumroad.com/l/jvzcmc | $49 / $89 |
+
+---
+
+## Historical record: two drafts created in step 1 (SUPERSEDED — now published)
+
+**At that time two DRAFT listings had been created; nothing was published then.**
+
+Read-only verification at that time (superseded):
 
 ```
 GET /v2/products -> total products = 6
-  False  $12        SplitForge (draft)
-  False  $29        SheetFab (draft)
+  False  $12        SplitForge (draft, now live at /l/splitforge)
+  False  $29        SheetFab (draft, now live at /l/sheetfab)
   True   €24+       VoltWise Pro Kit        (unchanged)
   True   €0+        Backup Guardian         (unchanged)
   True   €25        PLC Function Blocks     (unchanged)
   True   €0+        Smart Appliance Shield  (unchanged)
 ```
 
-## Drafts created in step 1
-
-| Product | Product ID | Draft URL | Price | Category | Published |
+| Product | Product ID | Live permalink | Price | Category | State then → now |
 |---|---|---|---|---|---|
-| SheetFab | `JufQeRDRLZjpwb2Y1o1vDA==` | https://kylian47.gumroad.com/l/bgysy | $29 | `3d/3d-assets/blender` | **false** |
-| SplitForge | `ABdHnDV6r0Vj4YqFibSvfQ==` | https://kylian47.gumroad.com/l/mgamhs | $12 | `3d/3d-assets/blender` | **false** |
+| SheetFab | `JufQeRDRLZjpwb2Y1o1vDA==` | https://kylian47.gumroad.com/l/sheetfab | $29 | `3d/3d-assets/blender` | draft → **published 24 Nov 2026** |
+| SplitForge | `ABdHnDV6r0Vj4YqFibSvfQ==` | https://kylian47.gumroad.com/l/splitforge | $12 | `3d/3d-assets/blender` | draft → **published 24 Nov 2026** |
 
-### Draft improvements (just completed, still unpublished)
+### Draft improvements prepared during review (SUPERSEDED — now published)
 
-Both drafts now have **formatted, readable descriptions**, a **1280×720 cover**
-and a **600×600 thumbnail**, generated from each product's own screenshots:
+Both listings had formatted, readable descriptions, a 1280×720 cover and a
+600×600 thumbnail generated from each product's own screenshots:
 
-| Product | Description | Cover | Thumbnail | Files attached | Published |
+| Product | Description | Cover | Thumbnail | Files attached then | State then → now |
 |---|---|---|---|---|---|
-| SheetFab | 2,180 chars | 1 (live CDN) | set (live CDN) | 0 | **false** |
-| SplitForge | 2,192 chars | 1 (live CDN) | set (live CDN) | 0 | **false** |
+| SheetFab | 2,180 chars | 1 (live CDN) | set (live CDN) | 0 | draft → **published** |
+| SplitForge | 2,192 chars | 1 (live CDN) | set (live CDN) | 0 | draft → **published** |
 
 All four images returned `HTTP 200 image/png` from Gumroad's CDN after upload.
 
-The descriptions are written with markdown headings, bold key points, numbered
-steps, bullet lists, "who it's for / what it is not" sections, and honest
-limitations. Source text is in `assets/listings/*.txt`; artwork source generator is
+The descriptions use markdown headings, bold key points, numbered steps,
+bullet lists, "who it's for / what it is not" sections and honest limitations.
+Source text is in `assets/listings/*.txt`; artwork source generator is
 `tools/make_listing_art.py`.
 
-### All fields filled (just completed, still unpublished)
-
-Both drafts are now complete apart from publishing:
+### All fields filled during review (SUPERSEDED — now published)
 
 | Field | SheetFab | SplitForge |
 |---|---|---|
@@ -61,8 +79,8 @@ Both drafts are now complete apart from publishing:
 | Description | HTML, 3,165 chars, 3 `<figure>` screenshots | HTML, 3,117 chars, 3 `<figure>` screenshots |
 | Covers | 4 (designed 1280×720 first, then 3 screenshots) | 4 (designed 1280×720 first, then 3 screenshots) |
 | Thumbnail | 600×600, set | 600×600, set |
-| Zip attached | `sheetfab-1.2.1.zip` (52,859 bytes, HTTP 200) | `splitforge-1.0.0.zip` (HTTP 200) |
-| Published | **false** | **false** |
+| Zip attached | `sheetfab-1.2.1.zip` (52,859 bytes, HTTP 200) | `splitforge-1.0.0.zip` (5,244,879 bytes, HTTP 200) |
+| State then → now | draft → **published** | draft → **published** |
 
 The descriptions use real HTML (`<h2>`, `<h3>`, `<ul>`, `<ol>`, `<strong>`,
 `<figure><img>`), matching the format of the already-live products. All six
@@ -71,45 +89,30 @@ embedded screenshot URLs were verified with HTTP 200. An earlier attempt used
 embedded — those were replaced with working `public-files.gumroad.com` URLs.
 
 Source templates: `assets/listings/*.html.tpl`.
-Fill script: `tools/gumroad_fill_drafts.py`; image fix: `tools/gumroad_fix_description_images.py`.
+Fill script: `tools/gumroad_fill_drafts.py`; image fix:
+`tools/gumroad_fix_description_images.py`.
 
-**Neither draft is published.** Publishing will not be done without your explicit
-instruction.
-
-You can inspect the drafts by logging into Gumroad → Products → (look for the two
-unpublished entries). The `/l/bgysy` and `/l/mgamhs` URLs will not serve a live
-sales page until published.
+Both listings can now be inspected at their live permalinks above; the old
+autogenerated draft URLs are obsolete and are no longer used by the storefront.
 
 ---
 
-## Current live products (unchanged)
+## Proposal 1 — SheetFab (historical planning snapshot)
 
-| Product | Product ID | Price |
-|---|---|---|
-| VoltWise Pro Kit | `0hVADYYcKifU-DGFdHMicQ==` | €24 |
-| Backup Guardian | `aZ6XGPFkWzmfHV6icjB9wg==` | PWYW, €9 suggested |
-| PLC IEC 61131-3 Function Blocks | `H-lrODUgiKKyub1BE_EQUA==` | €25 |
-| Smart Appliance Privacy Shield | `3Y0wza66MbQeWoZbShezXw==` | PWYW, €19 suggested |
-
----
-
-## Proposal 1 — SheetFab
-
-| Field | Planned value |
+| Field | Value as published |
 |---|---|
 | `name` | SheetFab — Sheet Metal Flat Patterns in Blender |
 | `native_type` | `digital` |
 | `price` | `2900` (USD 29, launch) |
 | `price_currency_type` | `usd` |
-| `category` | `design/3d/blender` (to confirm against live category list) |
-| `permalink` | `sheetfab` (confirm availability) |
-| `published` | `false` initially — create as draft, then you review the page |
-| `description` | From `../sheetfab/GUMROAD_LISTING.md`; see draft text below |
+| `category` | `3d/3d-assets/blender` |
+| `permalink` | `sheetfab` |
+| `published` | **true** (was `false` in the original proposal) |
+| `description` | `assets/listings/sheetfab-description.html.tpl` |
 | `tags` | blender, addon, sheet-metal, flat-pattern, dxf, laser-cut, fabrication, k-factor, bend-allowance, 3d-printing, cnc |
-| File to attach | `../sheetfab/dist/sheetfab-1.2.1.zip` (52,859 bytes) |
-| Demo asset | `../sheetfab/samples/sheetfab-demo.gif` (18 frames) |
+| File attached | `sheetfab-1.2.1.zip` (52,859 bytes) |
 
-**Draft description (paste-ready):**
+**Listing description (paste-ready):**
 
 > Stop round-tripping sheet-metal parts through a second CAD program. SheetFab is a
 > Blender extension that turns a folded sheet-metal part into a manufacturing-ready
@@ -134,23 +137,22 @@ sales page until published.
 
 ---
 
-## Proposal 2 — SplitForge
+## Proposal 2 — SplitForge (historical planning snapshot)
 
-| Field | Planned value |
+| Field | Value as published |
 |---|---|
 | `name` | SplitForge — AI Mesh to Printable Parts (Blender extension) |
 | `native_type` | `digital` |
 | `price` | `1200` (USD 12, launch) |
 | `price_currency_type` | `usd` |
 | `category` | same Blender category as SheetFab |
-| `permalink` | `splitforge` (confirm availability) |
-| `published` | `false` initially |
-| `description` | From `../splitforge/GUMROAD_LISTING.md` |
+| `permalink` | `splitforge` |
+| `published` | **true** (was `false` in the original proposal) |
+| `description` | `assets/listings/splitforge-description.html.tpl` |
 | `tags` | blender, blender addon, 3d printing, resin printing, fdm, ai generated mesh, meshy, tripo, retopology, split model, connectors, pegs, magnets, hollow, drain holes, stl, cosplay, miniatures |
-| File to attach | `../splitforge/dist/splitforge-1.0.0.zip` (5,244,879 bytes) |
-| Demo asset | `../splitforge/demo/splitforge-demo.gif` (5-frame) |
+| File attached | `splitforge-1.0.0.zip` (5,244,879 bytes) |
 
-**Draft description (paste-ready):**
+**Listing description (paste-ready):**
 
 > Your AI-generated model looks great. It will not fit on your printer — and its arms,
 > armour and props are fused into one solid shell.
@@ -172,22 +174,22 @@ sales page until published.
 
 ---
 
-## Remaining steps — each needs your explicit instruction
+## Remaining steps — none (review closed)
 
-1. ~~Create draft listings for both products.~~ **DONE (step 1).**
-2. Upload and attach the two zips via Gumroad's file-upload API; verify each file URL.
-3. Wait for you to inspect the drafts in the Gumroad dashboard.
-4. **Only then**, on a separate explicit instruction, publish them and update
-   `assets/products.js` in the Toolform storefront with the real buy URLs.
+- ~~Create draft listings for both products.~~ **DONE.**
+- ~~Upload the zips, descriptions and artwork.~~ **DONE.**
+- ~~Owner inspects and publishes the listings.~~ **DONE (24 Nov 2026).**
+- ~~Wire the real buy URLs into `assets/products.js`.~~ **DONE.**
+- Optional owner-only follow-up: SheetFab is submitted to Superhive for review;
+  add its approved URL (and SplitForge's once approved) to the `marketplaceUrl`
+  fields in `assets/products.js` when available. This does not affect the live
+  Gumroad buy buttons.
 
 ## Security note
 
-The access token you provided is currently stored in plaintext at:
-
-```
-C:\Users\kylia\Desktop\herdr projecten\.gumroad_token
-```
-
-It is **outside** the `passive-income-site` git repo, so it will not be committed.
-Tell me if you want it deleted now; you can also revoke it any time at
-https://gumroad.com/settings/advanced#application-form.
+The Gumroad access token is kept outside this repository in a token file and is
+never committed. Its location is configurable with the `GUMROAD_TOKEN_FILE`
+environment variable (default: a `.gumroad_token` file next to the repo); the
+helper scripts in `tools/` send it as an `Authorization: Bearer` header. Do not
+paste the token into documentation, source files or commit messages. You can
+revoke it at any time at https://gumroad.com/settings/advanced#application-form.

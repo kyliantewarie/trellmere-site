@@ -7,23 +7,12 @@ import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOKEN = ROOT.parent / ".gumroad_token"
 NAME = "K-Factor & Bend Allowance Cheat Sheet (Free)"
 PDF = ROOT / "lead-magnets/k-factor-cheat-sheet.pdf"
 
 sys.path.insert(0, str(ROOT / "tools"))
 import gumroad_fill_drafts as g  # noqa: E402
-
-
-def api_get(path: str, token: str) -> dict:
-    import json
-    import urllib.request
-    url = g.API + path + "?access_token=" + urllib.parse.quote(token)
-    with urllib.request.urlopen(
-        urllib.request.Request(url, method="GET", headers={"User-Agent": "draft-builder"}),
-        timeout=120,
-    ) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+from gumroad_api import api_get, load_token  # noqa: E402
 
 
 DESCRIPTION = """<h2>The one-page reference you keep looking up.</h2>
@@ -38,7 +27,7 @@ DESCRIPTION = """<h2>The one-page reference you keep looking up.</h2>
 
 
 def main() -> None:
-    token = TOKEN.read_text(encoding="utf-8").strip()
+    token = load_token()
     products = api_get("/products", token).get("products", [])
     match = [p for p in products if p.get("name") == NAME]
     if match:

@@ -8,6 +8,12 @@ Checks:
   4. robots.txt / sitemap.xml contain no placeholder domain
   5. HTML tag balance (lightweight) and required assets exist
 
+Product-specific sets (marketplace slots, Blender/PLCnext hosts, buy URLs) are
+derived from assets/products.js rather than duplicated here, so that file stays
+the single source of truth. This script is stdlib-only and makes no network
+requests: "live Gumroad link" below means the URL has the expected prefix, not
+that the URL was fetched or that the product is published.
+
 Usage: python tools/verify_site.py
 """
 from __future__ import annotations
@@ -75,6 +81,27 @@ class LinkParser(html.parser.HTMLParser):
             self.mismatches.append(f"stray </{tag}>")
 
 
+def parse_products(text: str) -> list[dict]:
+    """Parse the flat product objects in assets/products.js.
+
+    Returns one dict per product with the fields used by the checks below.
+    A field is None when the object does not declare it (e.g. marketplaceUrl).
+    """
+    body = text.split("window.TOOLFORM_PRODUCTS = [", 1)[-1].split("];", 1)[0]
+    records = []
+    for block in re.split(r"\n\s*\{\s*\n", body)[1:]:
+        record: dict = {}
+        for key in ("id", "url", "price", "buyUrl", "thumb", "category",
+                    "marketplaceUrl"):
+            match = re.search(rf'\b{key}:\s*"([^"]*)"', block)
+            record[key] = match.group(1) if match else None
+        tags_match = re.search(r"\btags:\s*\[([^\]]*)\]", block)
+        record["tags"] = re.findall(r'"([^"]*)"', tags_match.group(1)) if tags_match else []
+        if record["id"]:
+            records.append(record)
+    return records
+
+
 def main() -> int:
     print(f"Verifying storefront at {ROOT}\n")
 
@@ -120,13 +147,20 @@ def main() -> int:
     else:
         ok(f"all {len(all_links)} href/src targets resolve")
 
-    # 3. product data consistency
+    # 3. product data consistency, driven by assets/products.js
     products_js = (ROOT / "assets/products.js").read_text(encoding="utf-8")
-    ids = re.findall(r'\bid:\s*"([^"]+)"', products_js)
-    pages = re.findall(r'\burl:\s*"([^"]+)"', products_js)
+    products = parse_products(products_js)
+    ids = [p["id"] for p in products]
     if not ids:
         bad("no products found in products.js")
-    for pid, page in zip(ids, pages):
+    raw_ids = re.findall(r'\bid:\s*"([^"]+)"', products_js)
+    if ids != raw_ids:
+        bad(f"product parser saw {len(ids)} objects but products.js declares {len(raw_ids)} ids")
+    for product in products:
+        pid, page = product["id"], product["url"]
+        if not page:
+            bad(f"product '{pid}' has no detail page URL")
+            continue
         page_path = ROOT / page
         if not page_path.is_file():
             bad(f"product '{pid}' page missing: {page}")
@@ -137,12 +171,12 @@ def main() -> int:
         else:
             ok(f"product '{pid}' has page + buy slot")
 
-    # 3a. Superhive slots exist for the two marketplace submissions, and any
-    # configured marketplace URL must be a real Superhive URL.
-    pending_marketplace = {"sheetfab", "splitforge"}
-    configured = re.findall(r'marketplaceUrl:\s*"([^"]+)"', products_js)
+    # 3a. marketplace slots exist for every product that declares a
+    # marketplaceUrl, and any configured URL must be a real Superhive URL.
+    pending_marketplace = {p["id"] for p in products if p["marketplaceUrl"] is not None}
+    configured = [p["marketplaceUrl"] for p in products if p["marketplaceUrl"]]
     for url in configured:
-        if url and not url.startswith("https://superhivemarket.com/"):
+        if not url.startswith("https://superhivemarket.com/"):
             bad(f"non-Superhive marketplaceUrl: {url}")
     for pid in pending_marketplace:
         page_path = ROOT / "products" / f"{pid}.html"
@@ -150,24 +184,33 @@ def main() -> int:
             bad(f"{pid}: product page missing for marketplace slot")
         elif f'data-marketplace-for="{pid}"' not in page_path.read_text(encoding="utf-8"):
             bad(f"{pid}: missing Superhive slot")
-    if all(f'data-marketplace-for="{pid}"' in (ROOT / "products" / f"{pid}.html").read_text(encoding="utf-8")
-           for pid in pending_marketplace):
-        ok("Superhive slots present for SheetFab and SplitForge")
-        if all(not u for u in configured):
-            ok("both Superhive buttons render as disabled pending approval")
+    if pending_marketplace and all(
+        f'data-marketplace-for="{pid}"' in (ROOT / "products" / f"{pid}.html").read_text(encoding="utf-8")
+        for pid in pending_marketplace
+    ):
+        ok(f"Superhive slots present for {', '.join(sorted(pending_marketplace))}")
+        if all(not p["marketplaceUrl"] for p in products):
+            ok("all Superhive buttons render as disabled pending approval")
 
-    # 3b. structured-data host must match the product (guards copy/paste errors)
-    blender_ids = {"sheetfab", "splitforge"}
-    for pid, page in zip(ids, pages):
-        page_path = ROOT / page
-        if not page_path.is_file():
+    # 3b. structured-data host must match the product (guards copy/paste errors).
+    # Host categories are derived from each product's category/tags.
+    blender_ids = {p["id"] for p in products
+                   if "blender" in (p["category"] or "").lower()
+                   or any("blender" in t.lower() for t in p["tags"])}
+    plc_ids = {p["id"] for p in products
+               if "plcnext" in (p["category"] or "").lower()
+               or any("plcnext" in t.lower() for t in p["tags"])}
+    for product in products:
+        pid, page = product["id"], product["url"]
+        page_path = ROOT / page if page else None
+        if not page_path or not page_path.is_file():
             continue
         match = re.search(r'"operatingSystem"\s*:\s*"([^"]+)"', page_path.read_text(encoding="utf-8"))
         if not match:
             bad(f"product '{pid}' has no operatingSystem in structured data")
             continue
         host = match.group(1)
-        if "PLCnext" in host and pid not in {"plcnext-blocks", "iiot-pro", "edgestack"}:
+        if "PLCnext" in host and pid not in plc_ids:
             bad(f"product '{pid}' wrongly claims PLCnext as its host: {host}")
         elif "Blender" in host and pid not in blender_ids:
             bad(f"product '{pid}' wrongly claims Blender as its host: {host}")
@@ -184,24 +227,23 @@ def main() -> int:
         else:
             ok(f"{rel} has a concrete domain")
 
-    # 5. every published product must have a real Gumroad URL and no empty
-    # "Coming soon" placeholders may remain.
-    real_urls = re.findall(r'buyUrl:\s*"(https://[^"]+)"', products_js)
+    # 5. every published product must have a real Gumroad URL (prefix check
+    # only — no network calls) and no empty "Coming soon" placeholders.
+    real_urls = [p["buyUrl"] for p in products if p["buyUrl"]]
     for url in real_urls:
         if url.startswith("https://kylian47.gumroad.com/"):
             ok(f"live Gumroad link: {url}")
         else:
             bad(f"non-Gumroad buyUrl: {url}")
-    empty = len(re.findall(r'buyUrl:\s*""', products_js))
-    upcoming: set[str] = set()  # all products published
-    if len(real_urls) == len(ids) - len(upcoming) and empty == len(upcoming):
+    empty = sum(1 for p in products if p["buyUrl"] == "")
+    if len(real_urls) == len(ids) and empty == 0:
         ok(f"{len(real_urls)} live buy URLs, {empty} disabled")
     else:
-        bad(f"expected {len(ids) - len(upcoming)} live Gumroad links and "
-            f"{len(upcoming)} upcoming, found {len(real_urls)} live and {empty} upcoming")
+        bad(f"expected {len(ids)} live Gumroad links and 0 upcoming, "
+            f"found {len(real_urls)} live and {empty} upcoming")
 
     # 6. every product must have a thumbnail/cover image, and local images resolve
-    thumbs = re.findall(r'thumb:\s*"([^"]*)"', products_js)
+    thumbs = [p["thumb"] for p in products]
     if len(thumbs) != len(ids):
         bad(f"expected {len(ids)} thumb values, found {len(thumbs)}")
     missing = [t for t in thumbs if not t]
@@ -210,11 +252,12 @@ def main() -> int:
     else:
         ok(f"all {len(thumbs)} products have an image")
     for thumb in thumbs:
+        if not thumb:
+            continue
         if thumb.startswith("http"):
             continue
         target = (ROOT / thumb).resolve()
         (ok if target.is_file() else bad)(f"local product image exists: {thumb}")
-
 
     # 7. sitemap targets, canonical tags, duplicate ids, JSON-LD validity
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -239,12 +282,11 @@ def main() -> int:
                 bad(f"JSON-LD invalid: {page_file.relative_to(ROOT)} ({exc})")
 
     # 8. price parity between products.js, visible price and structured data
-    triples = re.findall(
-        r'id:\s*"([^"]+)",.*?price:\s*"([^"]+)",.*?url:\s*"([^"]+)"', products_js, re.S
-    )
-    if len(triples) != len(ids):
-        bad(f"parsed {len(triples)} product prices for {len(ids)} products")
-    for pid, js_price, url in triples:
+    for product in products:
+        pid, js_price, url = product["id"], product["price"], product["url"]
+        if not js_price or not url:
+            bad(f"price check: '{pid}' is missing price or page URL")
+            continue
         page_file = ROOT / url
         if not page_file.is_file():
             bad(f"price check: missing page {url}")
@@ -268,7 +310,10 @@ def main() -> int:
                 ok(f"price matches structured data: {pid}")
 
     # 9. no-JS fallbacks for critical content
-    for page_file in [ROOT / "index.html", ROOT / "catalog.html"] + [ROOT / u for _, _, u in triples]:
+    critical_pages = [ROOT / "index.html", ROOT / "catalog.html"] + [
+        ROOT / p["url"] for p in products if p["url"]
+    ]
+    for page_file in critical_pages:
         if page_file.is_file() and "<noscript>" not in page_file.read_text(encoding="utf-8"):
             bad(f"no no-JS fallback: {page_file.relative_to(ROOT)}")
         elif page_file.is_file():
@@ -279,7 +324,7 @@ def main() -> int:
     print("  1. (DONE) Live Gumroad links wired in from https://kylian47.gumroad.com/")
     print("  2. (NOT NEEDED) Gumroad delivers the free lead magnet; signupEndpoint is intentionally blank")
     print("  3. (DONE) Canonical tags, sitemap and robots use concrete URLs")
-    print("  4. DEPLOY: commit and push to main so GitHub Pages serves the current local tree")
+    print("  4. DEPLOY: commit and push to main; the workflow stages only public site files")
     print("  5. SUPERHIVE: SheetFab submitted for review; add its product URL when approved")
     return 1 if FAIL else 0
 

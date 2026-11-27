@@ -78,7 +78,7 @@ def fix(key: str, token: str) -> None:
 
 
 def main() -> int:
-    token = g.TOKEN_FILE.read_text(encoding="utf-8").strip()
+    token = g.load_token()
     for key in g.PRODUCTS:
         fix(key, token)
     return 0

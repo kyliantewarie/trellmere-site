@@ -10,15 +10,13 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import json
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
+from gumroad_api import api, load_token, request
+
 ROOT = Path(__file__).resolve().parent.parent
-TOKEN_FILE = ROOT.parent / ".gumroad_token"
-API = "https://api.gumroad.com/v2"
 
 PRODUCTS = {
     "sheetfab": {
@@ -36,25 +34,8 @@ PRODUCTS = {
 }
 
 
-def request(method: str, path: str, params: dict | None = None,
-            raw: bytes | None = None, headers: dict | None = None) -> dict:
-    url = API + path
-    data = None
-    hdrs = dict(headers or {})
-    if raw is not None:
-        data = raw
-    elif params:
-        data = urllib.parse.urlencode(params).encode()
-    req = urllib.request.Request(url, data=data, method=method, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def api(method: str, path: str, token: str, params: dict | None = None) -> dict:
-    body = dict(params or {})
-    body["access_token"] = token
-    return request(method, path, params=body)
-
+# HTTP helpers are centralised in tools/gumroad_api.py: the token is sent as a
+# Bearer header, never in a URL query string.
 
 def get_product(product_id: str, token: str) -> dict:
     r = api("GET", f"/products/{urllib.parse.quote(product_id)}", token)
@@ -80,10 +61,9 @@ def upload_image(path: Path, token: str) -> str:
     hdrs = dict(up.get("headers") or {})
     hdrs.setdefault("Content-Type", "image/png")
     hdrs.setdefault("Content-MD5", checksum)
-    req = urllib.request.Request(up["url"], data=blob, method="PUT", headers=hdrs)
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        if resp.status not in (200, 201, 204):
-            raise RuntimeError(f"S3 upload HTTP {resp.status}")
+    status, _, _ = request("PUT", up["url"], blob, hdrs, timeout=120)
+    if status not in (200, 201, 204):
+        raise RuntimeError(f"S3 upload HTTP {status}")
     return signed_id
 
 
@@ -133,7 +113,7 @@ def main() -> int:
     if any(k not in PRODUCTS for k in keys):
         print("unknown product; choose sheetfab, splitforge or all")
         return 2
-    token = TOKEN_FILE.read_text(encoding="utf-8").strip()
+    token = load_token()
     for key in keys:
         update(key, token)
     return 0
