@@ -9,7 +9,7 @@ Gumroad store: https://kylian47.gumroad.com/
 > is completed. The free K-Factor & Bend Allowance cheat sheet is available now.
 > Follow the Gumroad store for release updates.
 
-## Catalogue (EUR, planned)
+## Catalogue (EUR, live prices from the Gumroad API on 27 Nov 2026)
 
 | Product | Gumroad | Price | Status |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Gumroad store: https://kylian47.gumroad.com/
 | Control Library for PLCnext | `/l/hikaxs` | €45 | Unavailable |
 | EdgeStack for PLCnext | `/l/jvzcmc` | €45 | Unavailable |
 | IIoT Pro | `/l/iiot-pro` | €89 | Unavailable |
+| PLCnext APP Integrity Verifier | `/l/plcnext-app-integrity-verifier` | €49 | Unavailable |
 | K-Factor cheat sheet | `/l/k-factor-cheat-sheet` | Free | Available |
 
 `assets/products.js` is the single source of truth for product data used by the

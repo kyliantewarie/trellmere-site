@@ -1,11 +1,8 @@
 /*
  * Single source of truth for product data used by the storefront.
  * Buy URLs and prices verified live against https://kylian47.gumroad.com/
- * on 24 November 2026.
- *
- * All nine products are published with working Gumroad buy URLs.
- * DraftForge was published by the owner on 24 November 2026 and verified live
- * (HTTP 200, published=true) at https://kylian47.gumroad.com/l/draftforge
+ * on 27 November 2026. Only the free K-Factor cheat sheet is published;
+ * the sellable products below are unpublished and render disabled buttons.
  */
 window.TRELLMERE_PRODUCTS = [
   {
@@ -103,7 +100,7 @@ window.TRELLMERE_PRODUCTS = [
     name: "IEC 61131 Control Blocks",
     tagline: "Production-ready PLCnext function blocks",
     category: "Industrial / PLCnext",
-    price: "€45",
+    price: "€25",
     priceNote: "8-block bundle · one-time",
     badge: "",
     summary:
@@ -147,6 +144,24 @@ window.TRELLMERE_PRODUCTS = [
     buyUrl: "https://kylian47.gumroad.com/l/iiot-pro",
     thumb: "assets/listing-art/iiot-pro-cover-1280x720.png",
     tags: ["plcnext", "industrial", "mqtt", "opcua", "modbus", "json", "rest"],
+    accent: "blue"
+  },
+  {
+    id: "app-integrity-verifier",
+    published: false,
+    name: "PLCnext APP Integrity Verifier",
+    tagline: "Integrity gate for PLCnext APPs and config",
+    category: "Industrial / PLCnext",
+    price: "€49",
+    priceNote: "one-time · unpublished",
+    badge: "New",
+    featured: false,
+    summary:
+      "Offline hash and config-path audit for PLCnext APP packages, with tamper-evident reports. An integrity gate, not a backup tool.",
+    url: "products/app-integrity-verifier.html",
+    buyUrl: "https://kylian47.gumroad.com/l/plcnext-app-integrity-verifier",
+    thumb: "assets/listing-art/app-integrity-verifier-thumbnail-600x600.png",
+    tags: ["plcnext", "industrial", "integrity", "security", "csaf"],
     accent: "blue"
   },
   {

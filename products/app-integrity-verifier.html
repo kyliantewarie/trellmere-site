@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCnext APP Integrity Verifier — integrity gate | Trellmere</title>
+  <meta name="description" content="Offline APP hash and config-path integrity gate for PLCnext Control. Detect unsigned or drifted APPs, world-writable config paths and vulnerable firmware; emit a tamper-evident report.">
+  <link rel="canonical" href="https://kyliantewarie.github.io/trellmere-site/products/app-integrity-verifier.html">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PLCnext APP Integrity Verifier", "applicationCategory": "DeveloperApplication", "operatingSystem": "Offline Python 3.10+ · PLCnext manifests", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "EUR"}}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">T</span>Trellmere <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="../index.html">Home</a><a href="../catalog.html" data-nav="catalog.html">Products</a>
+        <a href="../guides/index.html" data-nav="guides/index.html">Guides</a>
+        <a href="../index.html#signup" class="btn btn-primary btn-sm nav-cta">Free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../catalog.html">Products</a> / APP Integrity Verifier</div>
+      <div class="callout"><strong>Independent third-party product.</strong> Developed by Trellmere. <strong>Not affiliated with, endorsed by, sponsored by, or in any way connected to</strong> Phoenix Contact, Siemens, Blender Foundation, Home Assistant, OpenWrt, Microsoft, PLCopen or any standards body named. Trademarks are the property of their respective owners and are used only to describe compatibility.</div>
+      <div class="detail">
+        <div>
+          <span class="eyebrow">PLCnext Control · Integrity gate</span>
+          <h1>Know whether every installed APP is the one you approved.</h1>
+          <p class="lede">An offline integrity gate for PLCnext APP packages and configuration paths. It answers the evidence question that firmware patches alone do not: has anything changed since the baseline?</p>
+          <img class="card-thumb" src="../assets/listing-art/app-integrity-verifier-thumbnail-600x600.png" alt="PLCnext APP Integrity Verifier cover" style="margin:24px 0">
+
+          <h2>What it checks</h2>
+          <ul class="prose-list">
+            <li><strong>APP authenticity drift</strong> — hash installed APP packages against a known-good manifest you supply.</li>
+            <li><strong>Unsigned and unknown APPs</strong> flagged HIGH; a FAIL verdict blocks by default.</li>
+            <li><strong>Config-path audit</strong> against the CWE-427 pattern: world- or group-writable paths, missing config and hash drift.</li>
+            <li><strong>Firmware mapping</strong> from advisory context: vulnerable firmware fails, patched firmware passes, unknown models fail closed.</li>
+            <li><strong>CSAF parsing</strong> of local advisory JSON for affected models and fixed versions.</li>
+            <li><strong>Baseline diff</strong> and a tamper-evident report with ISO timestamps and redacted contact/network patterns.</li>
+          </ul>
+
+          <h2>Why it exists</h2>
+          <p>CERT@VDE advisory VDE-2026-050 (27 May 2026) affects 14 PLCnext models on firmware before 2026.0.3. CVE-2025-41669 (CVSS 8.7, CWE-347) covers APP installation without signature verification; CVE-2025-41670 (CVSS 8.7, CWE-427) covers user-writable config paths. Firmware 2026.0.3 fixes the path, but nothing automates ongoing evidence. This tool is that gate — <strong>not a backup tool</strong>, and not a replacement for Phoenix signed DaUM backups.</p>
+          <p class="muted small">Positioned as an integrity gate. Independent third-party product; no Phoenix Contact files, logos or proprietary documentation are included.</p>
+
+          <h2>Verified</h2>
+          <ul class="prose-list">
+            <li>36 unit and CLI tests, including a 500-case randomized manifest property test.</li>
+            <li>Fail-closed validation: malformed manifests rejected; unknown or unsigned APPs and config drift flagged.</li>
+            <li>Deterministic reports, redaction that preserves timestamps, and a cross-role audit with no findings.</li>
+            <li>Offline operation: no network calls, telemetry, licence server or embedded secrets in shipped code.</li>
+          </ul>
+
+          <h2>What it is not</h2>
+          <p>It compares hashes to the gold copy <em>you supply</em> — it does not cryptographically validate a Phoenix signature. It does not scan a live controller; you supply the manifests. It makes no CRA conformity, CE, IEC 62443 certification or safety claim. <code>--no-fail</code> is an explicit report-only override, not a default.</p>
+        </div>
+
+        <aside class="detail-buy">
+          <div class="big-price">€49</div>
+          <div class="price-sub">one-time · listing unpublished</div>
+          <div data-buy-for="app-integrity-verifier"></div>
+          <noscript><span class="btn btn-primary btn-block is-disabled" title="Listing unpublished — pending CRA gates">Unavailable — pending republish</span></noscript>
+          <ul>
+            <li>Offline hash and config-path audit</li>
+            <li>CSAF-aware firmware mapping</li>
+            <li>Tamper-evident, redacted reports</li>
+            <li>Fail-closed by default</li>
+            <li>Standard and Commercial tiers</li>
+            <li>No telemetry · no licence server</li>
+          </ul>
+          <p class="disclaimer">Not certified and not safety-rated. No cryptographic signature validation, no live controller scanning, no CRA conformity claim.</p>
+          <p class="disclaimer">Independent third-party product. <strong>Not affiliated with, endorsed by, sponsored by or connected to</strong> any named vendor or standards body.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> Trellmere.</span>
+      <span class="footer-links"><a href="../catalog.html">Products</a><a href="../index.html#signup">Free cheat sheet</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/products.js?v=3"></script>
+  <script src="../assets/site.js?v=3"></script>
+</body>
+</html>
