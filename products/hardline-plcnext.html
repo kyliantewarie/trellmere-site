@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardline for PLCnext — signed evidence bundles | Trellmere</title>
+  <meta name="description" content="Offline hardening-baseline drift and tamper-evident evidence bundles from a PLCnext configuration export. Indicative mappings only; not certification. Listing live since 3 Dec 2026.">
+  <link rel="canonical" href="https://kyliantewarie.github.io/trellmere-site/products/hardline-plcnext.html">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Hardline for PLCnext", "applicationCategory": "DeveloperApplication", "operatingSystem": "Offline Python 3.10+ . PLCnext Engineer 2026.x sample exports", "offers": {"@type": "Offer", "price": "199", "priceCurrency": "EUR"}}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">T</span>Trellmere <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="../index.html">Home</a><a href="../catalog.html" data-nav="catalog.html">Products</a>
+        <a href="../guides/index.html" data-nav="guides/index.html">Guides</a>
+        <a href="../index.html#signup" class="btn btn-primary btn-sm nav-cta">Free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../catalog.html">Products</a> / Hardline for PLCnext</div>
+      <div class="callout"><strong>Independent third-party product.</strong> Developed by Trellmere. <strong>Not affiliated with, endorsed by, sponsored by, or in any way connected to</strong> Phoenix Contact, Siemens, PLCopen, IEC, CRA, NIS2, Blender Foundation, Home Assistant, OpenWrt or Microsoft. Trademarks are the property of their respective owners and are used only to describe compatibility.</div>
+      <div class="detail">
+        <div>
+          <span class="eyebrow">PLCnext Control . hardening baseline . local evidence</span>
+          <h1>Prove what the controller is configured to do — with dates.</h1>
+          <p class="lede">From a configuration export, Hardline checks hardening settings against a locally signed golden baseline and emits a timestamped, tamper-evident evidence bundle with indicative IEC 62443-3-3 and CRA/NIS2 evidence fields.</p>
+          <img class="card-thumb" src="../assets/listing-art/hardline-plcnext-thumbnail-600x600.png" alt="Hardline for PLCnext product artwork" style="margin:24px 0">
+          <p class="muted small">Available. Price and terms are <strong>OWNER-APPROVED</strong>; listing live as of 3 Dec 2026.</p>
+
+          <h2>What it does</h2>
+          <ul class="prose-list">
+            <li>Strict offline parsing of the documented sample export schema: Security Profile, firewall rules, user roles, firmware and model.</li>
+            <li>Versioned golden baseline with a local HMAC-SHA256 key held by the buyer.</li>
+            <li>Deterministic sorted drift diff with firmware/model mapping.</li>
+            <li>Tamper-evident bundle: report, machine-readable JSON and SHA-256 hash manifest, indicative IEC 62443-3-3 FR map, CRA/NIS2 evidence fields with UTC timestamps, optional local CSAF context.</li>
+            <li>Offline core: no telemetry, no network calls, no licence server, no cloud.</li>
+          </ul>
+
+          <h2>Who it is for / what it is not</h2>
+          <p>For integrators and engineering firms serving NIS2-in-scope manufacturers who need reproducible evidence instead of a folder of screenshots. Not a live controller scanner, not backup/restore, not for safety functions, not a vulnerability/CVE scanner, and not a certificate or legal conformity conclusion.</p>
+
+          <h2>Honest limitations</h2>
+          <ul class="prose-list">
+            <li>It consumes an <strong>export</strong>; it does not poll, scan or modify a live controller.</li>
+            <li>v1 parses the documented sample JSON schema only; real PLCnext Engineer 2026.x compatibility is not proven and needs owner/manual validation.</li>
+            <li>The FR map and CRA/NIS2 field map are indicative mappings, not a legal conformity assessment.</li>
+            <li>The signed baseline is only as trustworthy as the golden export it was captured from; capture it from a trusted controller.</li>
+            <li>CSAF context depends on a buyer-supplied local advisory file; no advisory, no context; no live feed is used by the core.</li>
+            <li>It does not discover vulnerabilities or CVEs and does not replace the owner's CRA Art. 14 process.</li>
+            <li>No certification, guarantee, hardware testing, AI scanning, vendor approval or auditor-approval claim is made.</li>
+          </ul>
+
+          <h2>Compatibility</h2>
+          <p>Python 3.10+ (tested on 3.12), standard library only, Windows/macOS/Linux. No Siemens, CODESYS or other vendor support. No vendor SDK licence is needed. Buyers need a real export to use the tool.</p>
+        </div>
+
+        <aside class="detail-buy">
+          <div class="big-price">€199</div>
+          <div class="price-sub">OWNER-APPROVED · one-time · published</div>
+          <div data-buy-for="hardline-plcnext"></div>
+          <noscript><a class="btn btn-primary btn-block" href="https://kylian47.gumroad.com/l/hardline-plcnext" rel="noopener">Get it on Gumroad →</a></noscript>
+          <ul>
+            <li>Offline, deterministic CLI</li>
+            <li>Signed golden baseline</li>
+            <li>Tamper-evident evidence bundle</li>
+            <li>Indicative IEC 62443 FR map</li>
+            <li>CRA/NIS2 evidence fields with timestamps</li>
+            <li>No telemetry · no licence server</li>
+          </ul>
+          <p class="disclaimer">Not certified and not for safety functions. No live controller scanning, no vulnerability discovery, no CRA conformity claim. Approved variants: €199 one-time (Standard), €199/site/yr (Site), €299/yr (Integrator) - all owner-approved 3 Dec 2026; listing live.</p>
+          <p class="disclaimer">Independent third-party product. <strong>Not affiliated with, endorsed by, sponsored by or connected to</strong> any named vendor or standards body.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> Trellmere.</span>
+      <span class="footer-links"><a href="../catalog.html">Products</a><a href="../index.html#signup">Free cheat sheet</a></span>
+      <span>Independent third-party product. <strong>Not affiliated with, endorsed by, sponsored by, or in any way connected to</strong> Phoenix Contact, Siemens, PLCopen, IEC, CRA, NIS2, Blender Foundation, Home Assistant, OpenWrt or Microsoft. Trademarks are the property of their respective owners and are used only to describe compatibility.</span>
+    </div>
+  </footer>
+
+  <script src="../assets/products.js?v=3"></script>
+  <script src="../assets/site.js?v=3"></script>
+</body>
+</html>

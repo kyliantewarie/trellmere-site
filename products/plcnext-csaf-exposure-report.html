@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLCnext CSAF Fleet Exposure Report — advisory-to-fleet evidence | Trellmere</title>
+  <meta name="description" content="Offline, deterministic CSAF-to-fleet exposure report for integrators managing many PLCnext controllers. Advisory-sourced mitigations and an evidence checklist.">
+  <link rel="canonical" href="https://kyliantewarie.github.io/trellmere-site/products/plcnext-csaf-exposure-report.html">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PLCnext CSAF Fleet Exposure Report", "applicationCategory": "DeveloperApplication", "operatingSystem": "Offline Python 3.10+ · PLCnext asset exports and local CSAF files", "offers": {"@type": "Offer", "price": "199", "priceCurrency": "EUR"}}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">T</span>Trellmere <small>/ digital products</small></a>
+      <nav class="nav">
+        <a href="../index.html">Home</a><a href="../catalog.html" data-nav="catalog.html">Products</a>
+        <a href="../guides/index.html" data-nav="guides/index.html">Guides</a>
+        <a href="../index.html#signup" class="btn btn-primary btn-sm nav-cta">Free cheat sheet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container detail-hero">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../catalog.html">Products</a> / CSAF Fleet Exposure Report</div>
+      <div class="callout"><strong>Independent third-party product.</strong> Developed by Trellmere. <strong>Not affiliated with, endorsed by, sponsored by, or in any way connected to</strong> Phoenix Contact, Siemens, CERT@VDE, PLCopen or any standards body named. Trademarks are the property of their respective owners and are used only to describe compatibility.</div>
+      <div class="detail">
+        <div>
+          <span class="eyebrow">PLCnext Control · recurring add-on</span>
+          <h1>Map an advisory onto your whole controller fleet — offline.</h1>
+          <p class="lede">Supply your own exported asset list and a local CSAF advisory file. Get a deterministic, per-device exposure report with the advisory's own mitigation text and an evidence checklist.</p>
+          <img class="card-thumb" src="../assets/listing-art/plcnext-csaf-exposure-report-thumbnail-600x600.png" alt="PLCnext CSAF Fleet Exposure Report cover" style="margin:24px 0">
+
+          <h2>What it does</h2>
+          <ul class="prose-list">
+            <li><strong>Per-asset verdicts</strong> — EXPOSED, PATCHED, REVIEW and NOT_MATCHED, with numeric dotted-version comparison.</li>
+            <li><strong>Advisory-sourced facts</strong> — advisory id, CVE, affected products and mitigation text copied from the CSAF file you supply.</li>
+            <li><strong>Provenance</strong> — SHA-256 of both input files and an evidence-to-keep list for every affected asset.</li>
+            <li><strong>Offline and deterministic</strong> — local file ingest only, no network calls, no telemetry.</li>
+            <li><strong>Fail-closed</strong> — malformed input, unparseable firmware and unresolved advisory ranges never produce a "safe" verdict.</li>
+          </ul>
+
+          <h2>Who it is for</h2>
+          <p>System integrators and service firms managing many PLCnext controllers across several sites who already export model/firmware inventories. It is a <strong>recurring add-on</strong> to the PLCnext APP Integrity Verifier and the hardening/security-profile drift bundle — research positions it that way. It is not positioned as a standalone purchase.</p>
+          <p class="muted small">Research basis: <code>research/plc-security-new-product-opportunities-2026.md</code> lines 16 and 90–96. Primary advisory cited there: CERT@VDE VDE-2026-050. Regulatory wording is research-based, not legal advice. No Phoenix Contact files, logos or proprietary documentation are included.</p>
+
+          <h2>Verified</h2>
+          <ul class="prose-list">
+            <li>35 unit, negative and malformed-input tests; cross-role audit with no findings.</li>
+            <li>Deterministic output verified byte-for-byte; fail-closed handling of ambiguous inputs.</li>
+            <li>Two clean release ZIPs with correct per-tier licence files and verified checksums.</li>
+            <li>Standard library only; no network calls, telemetry, licence server or dynamic code.</li>
+          </ul>
+
+          <h2>What it is not</h2>
+          <p>It does not scan a live controller, validate a vendor signature, fetch a live feed or verify a third-party advisory. Firmware must be a dotted decimal version; REVIEW and NOT_MATCHED are not "safe". It makes no CRA conformity, CE, IEC 62443, certification or safety claim, and is not compiled in PLCnext Engineer or verified on physical hardware.</p>
+        </div>
+
+        <aside class="detail-buy">
+          <div class="big-price">€199</div>
+          <div class="price-sub">EUR · €199/yr Standard · €499/yr Commercial · owner-approved · published</div>
+          <div data-buy-for="plcnext-csaf-exposure-report"></div>
+          <noscript><a class="btn btn-primary btn-block" href="https://kylian47.gumroad.com/l/plcnext-csaf-exposure-report" rel="noopener">Buy now →</a></noscript>
+          <ul>
+            <li>Offline advisory-to-fleet mapping</li>
+            <li>Advisory-sourced mitigation text</li>
+            <li>Input checksums and evidence list</li>
+            <li>Fail-closed by default</li>
+            <li>Standard and Commercial annual tiers</li>
+            <li>No telemetry · no licence server</li>
+          </ul>
+          <p class="disclaimer">Prices are owner-approved; the listing is live. No conformity, certification or safety rating is claimed.</p>
+          <p class="disclaimer">Independent third-party product. <strong>Not affiliated with, endorsed by, sponsored by or connected to</strong> any named vendor or standards body.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> Trellmere.</span>
+      <span class="footer-links"><a href="../catalog.html">Products</a><a href="../index.html#signup">Free cheat sheet</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/products.js?v=3"></script>
+  <script src="../assets/site.js?v=3"></script>
+</body>
+</html>

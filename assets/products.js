@@ -1,8 +1,11 @@
 /*
  * Single source of truth for product data used by the storefront.
  * Buy URLs and prices verified live against https://kylian47.gumroad.com/
- * on 27 November 2026. Only the free K-Factor cheat sheet is published;
- * the sellable products below are unpublished and render disabled buttons.
+ * on 3 December 2026. Listings live as of that date: IEC 61131-3 Function
+ * Block Library (EUR 25), Hardline for PLCnext (EUR 199 + tiers), PLCnext CSAF
+ * Fleet Exposure Report (EUR 199/yr Standard / EUR 499/yr Commercial) and
+ * PLCnext Device-Truth Capture Pack (EUR 0 Standard / EUR 19 Pro). The
+ * remaining products below are unpublished and render disabled buttons.
  */
 window.TRELLMERE_PRODUCTS = [
   {
@@ -96,12 +99,12 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "plcnext-blocks",
-    published: false,
+    published: true,
     name: "IEC 61131 Control Blocks",
     tagline: "Production-ready PLCnext function blocks",
     category: "Industrial / PLCnext",
     price: "€25",
-    priceNote: "8-block bundle · one-time",
+    priceNote: "8-block bundle · one-time · published",
     badge: "",
     summary:
       "Eight tested Structured Text function blocks for PLCnext Engineer 2026.6 — anti-windup PID, alarm, motor control, ramp limiter, totalizer and more.",
@@ -157,11 +160,29 @@ window.TRELLMERE_PRODUCTS = [
     badge: "New",
     featured: false,
     summary:
-      "Offline hash and config-path audit for PLCnext APP packages, with tamper-evident reports. An integrity gate, not a backup tool.",
+      "Offline hash and config-path audit for PLCnext APP packages, plus store-free device-evidence import from WBM/SFTP exports. An integrity gate, not a backup tool.",
     url: "products/app-integrity-verifier.html",
     buyUrl: "https://kylian47.gumroad.com/l/plcnext-app-integrity-verifier",
     thumb: "assets/listing-art/app-integrity-verifier-thumbnail-600x600.png",
     tags: ["plcnext", "industrial", "integrity", "security", "csaf"],
+    accent: "blue"
+  },
+  {
+    id: "hardline-plcnext",
+    published: true,
+    name: "Hardline for PLCnext",
+    tagline: "Signed hardening-evidence bundles from an export",
+    category: "Industrial / PLCnext",
+    price: "€199",
+    priceNote: "OWNER-APPROVED · €199 one-time · published",
+    badge: "",
+    featured: false,
+    summary:
+      "Offline drift check against a locally signed golden baseline, with a timestamped tamper-evident evidence bundle and indicative IEC 62443 / CRA-NIS2 field maps. Independent third-party product; not certification.",
+    url: "products/hardline-plcnext.html",
+    buyUrl: "https://kylian47.gumroad.com/l/hardline-plcnext",
+    thumb: "assets/listing-art/hardline-plcnext-thumbnail-600x600.png",
+    tags: ["plcnext", "industrial", "hardening", "security", "evidence", "csaf", "offline"],
     accent: "blue"
   },
   {
@@ -180,6 +201,42 @@ window.TRELLMERE_PRODUCTS = [
     thumb: "https://public-files.gumroad.com/cz2l915cc700j0n31yav4ov1i5gm",
     tags: ["plcnext", "industrial", "docker", "grafana", "mqtt", "monitoring"],
     accent: "teal"
+  },
+  {
+    id: "plcnext-csaf-exposure-report",
+    published: true,
+    name: "PLCnext CSAF Fleet Exposure Report",
+    tagline: "Advisory-to-fleet exposure report for integrators",
+    category: "Industrial / PLCnext",
+    price: "€199",
+    priceNote: "EUR · €199/yr Standard · €499/yr Commercial · owner-approved · published",
+    badge: "New",
+    featured: false,
+    summary:
+      "Turn a local PLCnext asset export and a CSAF advisory file into a per-device exposure report with advisory-sourced mitigations and an evidence checklist. Offline, deterministic, no network calls.",
+    url: "products/plcnext-csaf-exposure-report.html",
+    buyUrl: "https://kylian47.gumroad.com/l/plcnext-csaf-exposure-report",
+    thumb: "assets/listing-art/plcnext-csaf-exposure-report-thumbnail-600x600.png",
+    tags: ["plcnext", "csaf", "industrial", "integrator", "security", "evidence", "offline", "python"],
+    accent: "blue"
+  },
+  {
+    id: "plcnext-device-truth-capture",
+    published: true,
+    name: "PLCnext Device-Truth Capture Pack",
+    tagline: "Operator exports into a hashed device-truth bundle",
+    category: "Industrial / PLCnext",
+    price: "€0",
+    priceNote: "€0 Standard / €19 Pro one-time · OWNER-APPROVED · published",
+    badge: "New",
+    featured: false,
+    summary:
+      "Offline, deterministic adapter for operator-supplied PLCnext exports: provenance, hashed serial, OPEN fields and inputs for four existing security tools. No controller scan or conformity claim.",
+    url: "products/plcnext-device-truth-capture.html",
+    buyUrl: "https://kylian47.gumroad.com/l/plcnext-device-truth-capture",
+    thumb: "assets/listing-art/plcnext-device-truth-capture-thumbnail-600x600.png",
+    tags: ["plcnext", "ot-security", "evidence", "sha256", "offline", "integrator", "app-info"],
+    accent: "blue"
   }
 ];
 
