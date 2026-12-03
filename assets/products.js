@@ -10,7 +10,7 @@
 window.TRELLMERE_PRODUCTS = [
   {
     id: "draftforge",
-    published: false,
+    published: true,
     name: "DraftForge",
     tagline: "Manufacturing drawings, generated",
     category: "Standalone software",
@@ -28,7 +28,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "sheetfab",
-    published: false,
+    published: true,
     name: "SheetFab",
     tagline: "Sheet-metal flat patterns in Blender",
     category: "Blender add-on",
@@ -47,7 +47,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "backup-guardian",
-    published: false,
+    published: true,
     name: "Backup Guardian",
     tagline: "Verify your Home Assistant backups",
     category: "Home Assistant add-on",
@@ -65,7 +65,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "smart-appliance-shield",
-    published: false,
+    published: true,
     name: "Smart Appliance Shield",
     tagline: "Stop your smart devices phoning home",
     category: "HA / OpenWrt add-on",
@@ -82,7 +82,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "voltwise",
-    published: false,
+    published: true,
     name: "VoltWise Pro Kit",
     tagline: "Safety-first home energy scheduling",
     category: "Home Assistant / beta",
@@ -116,7 +116,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "splitforge",
-    published: false,
+    published: true,
     name: "SplitForge",
     tagline: "Split large models for 3D printing",
     category: "Blender add-on",
@@ -134,7 +134,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "iiot-pro",
-    published: false,
+    published: true,
     name: "IIoT Pro",
     tagline: "34 PLCnext protocol function blocks",
     category: "PLCnext / Industrial",
@@ -151,7 +151,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "app-integrity-verifier",
-    published: false,
+    published: true,
     name: "PLCnext APP Integrity Verifier",
     tagline: "Integrity gate for PLCnext APPs and config",
     category: "Industrial / PLCnext",
@@ -187,7 +187,7 @@ window.TRELLMERE_PRODUCTS = [
   },
   {
     id: "edgestack",
-    published: false,
+    published: true,
     name: "EdgeStack for PLCnext",
     tagline: "Turn-key edge IoT stack for PLCnext Control",
     category: "PLCnext / Function extension",
